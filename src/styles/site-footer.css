@@ -84,13 +84,9 @@ html[data-theme='dark'] .site-footer__logo--light {
     margin-top: 1.75rem;
 }
 
-html:has(.splash-page) .site-footer,
-html:has(.not-found-page) .site-footer {
+html:has(.splash-page) .site-footer {
     margin-top: 3.25rem;
     padding-top: 1.35rem;
-}
-
-html:has(.splash-page) .site-footer {
     border-top: none;
 
     .site-footer__maintainer {

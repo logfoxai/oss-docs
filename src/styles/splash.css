@@ -1,5 +1,5 @@
 /*
- * Home page: SplashPage, SplashHero, and the sections under them.
+ * Non-docs pages: the SplashPage shell, SplashHero, and the home sections under it.
  */
 
 html:not([data-has-sidebar]):has(.splash-page) {

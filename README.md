@@ -52,7 +52,9 @@ Docs live in `src/content/docs/*.md` and read well on GitHub too: the first `# H
 
 The site builds to `docs-site/` and serves `assets/` as its public directory. `assets/` must contain `<name>-lockup-light.svg`, `<name>-lockup-dark.svg`, `favicon.svg`, and `og.png`.
 
-### Home page
+### Home and other pages
+
+`SplashPage` is the template for every page outside the docs: the home page, the 404, and any other page in `src/pages/`. It gives them the same header, background, and footer.
 
 ```astro
 ---

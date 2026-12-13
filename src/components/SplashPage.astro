@@ -1,14 +1,20 @@
 ---
-/** Home page shell: Starlight's sidebar-less splash template with the shared home styles. */
+/**
+ * Shell for every page outside the docs (home, 404, and any other interior page):
+ * Starlight's sidebar-less splash template with the home page's look and header.
+ * `title` is the full document title.
+ */
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import '../styles/splash.css';
 
 interface Props {
     title: string;
-    description: string;
+    description?: string;
+    /** Include the page in docs search. */
+    pagefind?: boolean;
 }
 
-const {title, description} = Astro.props;
+const {title, description, pagefind = true} = Astro.props;
 ---
 
 <StarlightPage
@@ -17,6 +23,8 @@ const {title, description} = Astro.props;
         description,
         template: 'splash',
         tableOfContents: false,
+        editUrl: false,
+        pagefind,
         hero: {title},
         head: [{tag: 'title', content: title}],
     }}

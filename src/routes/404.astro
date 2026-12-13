@@ -1,19 +1,9 @@
 ---
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import config from 'virtual:@logfox/oss-docs/config';
 import NotFoundHero from '../components/NotFoundHero.astro';
-import '../styles/not-found.css';
+import SplashPage from '../components/SplashPage.astro';
 ---
 
-<StarlightPage
-	frontmatter={{
-		title: 'Page not found',
-		template: 'splash',
-		editUrl: false,
-		pagefind: false,
-		hero: {title: 'Page not found'},
-	}}
->
-	<div class="not-found-page not-content">
-		<NotFoundHero />
-	</div>
-</StarlightPage>
+<SplashPage title={`Page not found | ${config.name}`} pagefind={false}>
+	<NotFoundHero />
+</SplashPage>
