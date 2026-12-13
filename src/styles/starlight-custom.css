@@ -546,25 +546,54 @@ html[data-has-toc] {
         gap: 0.75rem;
     }
 
-    /* Filled track pill, no outline. */
+    /* Filled pill, no outline. The fill is ::before and grows like the buttons. */
     header.header site-search > button {
+        --search-scale: 1;
+        --search-fill: var(--docs-search-trigger);
+        position: relative;
+        isolation: isolate;
         width: 100%;
         max-width: var(--docs-search-max-width);
         height: var(--docs-search-height);
         border-radius: 999px;
         border: 0;
         box-shadow: none;
-        background-color: var(--docs-search-field);
+        background: transparent;
         color: var(--sl-color-gray-2);
         padding-inline: 0.95rem;
         justify-content: flex-start;
         gap: 0.55rem;
+        transition: color 0.15s ease;
     }
 
-    header.header site-search > button:hover {
+    header.header site-search > button::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--search-fill);
+        transform: scale(var(--search-scale));
+        transition:
+            background 0.15s ease,
+            transform 0.14s ease-out;
+    }
+
+    header.header site-search > button:is(:hover, :focus-visible) {
+        --search-scale: 1.025;
+        --search-fill: var(--docs-search-trigger-hover);
         border: 0;
-        background-color: color-mix(in srgb, var(--docs-search-field) 82%, var(--docs-text));
         color: var(--sl-color-white);
+    }
+
+    header.header site-search > button:active {
+        --search-scale: 0.975;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        header.header site-search > button:is(:hover, :focus-visible, :active) {
+            --search-scale: 1;
+        }
     }
 
     header.header site-search > button > kbd,
@@ -578,7 +607,6 @@ html[data-has-toc] {
 }
 
 html[data-theme='light'] header.header site-search > button {
-    background-color: var(--docs-search-field);
     border: 0;
     box-shadow: none;
 }
@@ -635,6 +663,10 @@ html[data-theme='light'] header.header site-search > button .cs-search-kbd {
         background: transparent;
         border: 0;
         box-shadow: none;
+    }
+
+    header.header site-search > button::before {
+        display: none;
     }
 }
 

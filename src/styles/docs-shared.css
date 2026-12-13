@@ -107,6 +107,9 @@ html[data-theme='light'],
      * Search modal stack — field inset darker than result cards (modal → field → cards).
      */
     --docs-search-field: hsl(228, 14%, 90%);
+    /* Header search trigger; reads against the frosted header. */
+    --docs-search-trigger: hsl(228, 14%, 85%);
+    --docs-search-trigger-hover: hsl(228, 14%, 80%);
     --docs-search-item: var(--docs-code-bg);
     --docs-search-hover: color-mix(in srgb, var(--docs-primary-bg) 34%, var(--docs-search-item));
     --docs-search-hover-fg: var(--docs-text);
@@ -165,6 +168,8 @@ html[data-theme='dark'],
     --docs-elevated: hsl(228, 11%, 15%);
     --docs-search-inner: hsl(228, 8%, 20%);
     --docs-search-field: color-mix(in srgb, var(--docs-search-inner) 93%, white);
+    --docs-search-trigger: color-mix(in srgb, var(--docs-search-field) 88%, var(--docs-text));
+    --docs-search-trigger-hover: color-mix(in srgb, var(--docs-search-field) 80%, var(--docs-text));
     --docs-search-item: var(--docs-search-inner);
     --docs-search-hover: color-mix(in srgb, var(--docs-primary-bg) 48%, var(--docs-search-item));
     --docs-search-hover-fg: var(--docs-text);
