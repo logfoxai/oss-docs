@@ -1,0 +1,6 @@
+<script>
+    import {enhanceCodeBlockTitles} from '../client/codeBlockTitles.ts';
+
+    enhanceCodeBlockTitles();
+    document.addEventListener('astro:page-load', () => enhanceCodeBlockTitles());
+</script>

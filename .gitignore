@@ -1,0 +1,10 @@
+.idea
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+node_modules
+dist
+coverage
+*.tgz
+fixture/docs-site
+fixture/.astro

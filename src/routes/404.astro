@@ -1,0 +1,19 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import NotFoundHero from '../components/NotFoundHero.astro';
+import '../styles/not-found.css';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Page not found',
+		template: 'splash',
+		editUrl: false,
+		pagefind: false,
+		hero: {title: 'Page not found'},
+	}}
+>
+	<div class="not-found-page not-content">
+		<NotFoundHero />
+	</div>
+</StarlightPage>

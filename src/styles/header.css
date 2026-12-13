@@ -1,0 +1,51 @@
+/*
+ * Home and 404 header: no bar, just the frosted fade logfox.ai shows once you scroll
+ * past its hero. Here it is always on. Guide pages keep the solid bar.
+ */
+
+:root {
+    --header-fade-height: 152px;
+    --header-blur-amount: 3px;
+}
+
+@media (max-width: 75rem) {
+    :root {
+        --header-fade-height: 5rem;
+    }
+}
+
+html:not([data-has-sidebar]) header.header {
+    background: transparent;
+}
+
+header.header > :not(.header-backdrop) {
+    position: relative;
+}
+
+.header-backdrop {
+    height: var(--header-fade-height);
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: absolute;
+}
+
+.header-backdrop__blur {
+    -webkit-backdrop-filter: blur(var(--header-blur-amount));
+    backdrop-filter: blur(var(--header-blur-amount));
+    height: 88px;
+    inset: 0 -5px auto;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+    position: absolute;
+}
+
+.header-backdrop__fade {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--sl-color-bg) 40%, transparent), transparent);
+    inset: 0 -5px;
+    position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-backdrop__blur {
+        display: none;
+    }
+}

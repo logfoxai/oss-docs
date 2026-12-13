@@ -1,0 +1,31 @@
+---
+import CodeBlockTitles from '../components/CodeBlockTitles.astro';
+import SearchModalPolish from '../components/SearchModalPolish.astro';
+import interUrl from '../fonts/inter-variable.woff2?url';
+import mono400Url from '../fonts/jetbrains-mono-nerd-mono-400.woff2?url';
+import mono600Url from '../fonts/jetbrains-mono-nerd-mono-600.woff2?url';
+
+const {head} = Astro.locals.starlightRoute;
+
+const latin =
+    'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, ' +
+    'U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+
+const fontFace = (family: string, weight: string, url: string, format: string): string =>
+    `@font-face{font-family:'${family}';font-style:normal;font-display:swap;font-weight:${weight};` +
+    `src:url('${url}') format('${format}');unicode-range:${latin}}`;
+
+const fontFaces = [
+    fontFace('Inter Variable', '100 900', interUrl, 'woff2-variations'),
+    fontFace('JetBrainsMono Nerd Font Mono', '400', mono400Url, 'woff2'),
+    fontFace('JetBrainsMono Nerd Font Mono', '600', mono600Url, 'woff2'),
+].join('');
+---
+
+{head.map(({tag: Tag, attrs, content}) => <Tag {...attrs} set:html={content} />)}
+
+{[interUrl, mono400Url].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+{/* Inline, not bundled: the Vite dev client rewrites bundled <style> tags, which resets loaded font faces. */}
+<style is:inline set:html={fontFaces}></style>
+<CodeBlockTitles />
+<SearchModalPolish />

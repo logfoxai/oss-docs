@@ -1,0 +1,86 @@
+{
+  "name": "@logfox/oss-docs",
+  "version": "0.0.0-autorel",
+  "description": "Shared Starlight theme for Logfox open-source project sites.",
+  "keywords": [
+    "astro",
+    "starlight",
+    "docs",
+    "theme",
+    "logfox"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/logfoxai/oss-docs.git"
+  },
+  "license": "MIT",
+  "author": "Marc H. Weiner <mhweiner234@gmail.com>",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./content": {
+      "types": "./dist/content.d.ts",
+      "default": "./dist/content.js"
+    },
+    "./expressive-code": {
+      "types": "./dist/expressive-code.d.ts",
+      "default": "./dist/expressive-code.js"
+    },
+    "./components/*": "./src/components/*",
+    "./copy": "./src/client/copy.ts"
+  },
+  "bin": {
+    "oss-docs": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/**/*.spec.ts",
+    "!dist/**/*.spec.*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --fix",
+    "lint:check": "eslint .",
+    "test": "NODE_OPTIONS='--import tsx' c8 kizu -f 'src/**/*.spec.ts' && c8 report -r text -r html",
+    "fixture:build": "astro build --root fixture",
+    "fixture:dev": "astro dev --root fixture",
+    "validate": "npm run lint && npm run typecheck && npm run build && npm test && npm run fixture:build"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "esbuild": "^0.28.2",
+    "phosphor-astro": "^2.1.0",
+    "unist-util-visit": "^5.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.42.0",
+    "@happy-dom/global-registrator": "^20.13.2",
+    "@types/hast": "^3.0.5",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^26.6.12",
+    "astro": "^7.2.10",
+    "c8": "^12.0.0",
+    "eslint": "^10.9.1",
+    "happy-dom": "^20.13.2",
+    "kizu": "^5.1.1",
+    "tsx": "^4.23.13",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.69.0"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": "^0.42.0",
+    "astro": "^7.2.10"
+  }
+}

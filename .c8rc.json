@@ -1,0 +1,19 @@
+{
+  "include": ["src/**/*.ts"],
+  "exclude": [
+    "**/*.spec.ts",
+    "**/*.d.ts",
+    "src/index.ts",
+    "src/plugin.ts",
+    "src/cli.ts",
+    "src/content.ts",
+    "src/expressive-code.ts",
+    "src/paths.ts",
+    "src/client/pagefindShim.ts",
+    "src/build/writePagefindShim.ts"
+  ],
+  "reporter": [],
+  "all": true,
+  "cache": false,
+  "clean": true
+}

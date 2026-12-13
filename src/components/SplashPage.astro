@@ -1,0 +1,27 @@
+---
+/** Home page shell: Starlight's sidebar-less splash template with the shared home styles. */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../styles/splash.css';
+
+interface Props {
+    title: string;
+    description: string;
+}
+
+const {title, description} = Astro.props;
+---
+
+<StarlightPage
+    frontmatter={{
+        title,
+        description,
+        template: 'splash',
+        tableOfContents: false,
+        hero: {title},
+        head: [{tag: 'title', content: title}],
+    }}
+>
+    <div class="splash-page not-content">
+        <slot />
+    </div>
+</StarlightPage>
