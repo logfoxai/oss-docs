@@ -1,6 +1,8 @@
 ---
 import {Icon} from '@astrojs/starlight/components';
 import config from 'virtual:@logfox/oss-docs/config';
+import logfoxTailLight from '../assets/logfox-tail-light.png?url';
+import logfoxTailDark from '../assets/logfox-tail-dark.png?url';
 import logfoxWordmarkLight from '../assets/logfox-wordmark-light.png?url';
 import logfoxWordmarkDark from '../assets/logfox-wordmark-dark.png?url';
 import '../styles/site-footer.css';
@@ -30,10 +32,14 @@ const repoUrl = `https://github.com/${config.repo}`;
 		</nav>
 	</div>
 	<div class="site-footer__maintainer">
-		<a href="https://logfox.ai" rel="noopener noreferrer">
-			<img class="site-footer__wordmark site-footer__logo--light" src={logfoxWordmarkLight} alt="" width="174" height="64" />
-			<img class="site-footer__wordmark site-footer__logo--dark" src={logfoxWordmarkDark} alt="" width="174" height="64" />
-			<span class="sr-only">Maintained by Logfox</span>
+		<a href="https://logfox.ai" rel="noopener noreferrer" aria-label="Maintained by Logfox">
+			<span class="site-footer__maintainer-label">Maintained by</span>
+			<span class="site-footer__logfox" aria-hidden="true">
+				<img class="site-footer__logfox-tail site-footer__logo--light" src={logfoxTailLight} alt="" width="60" height="70" />
+				<img class="site-footer__logfox-tail site-footer__logo--dark" src={logfoxTailDark} alt="" width="60" height="70" />
+				<img class="site-footer__logfox-wordmark site-footer__logo--light" src={logfoxWordmarkLight} alt="" width="174" height="64" />
+				<img class="site-footer__logfox-wordmark site-footer__logo--dark" src={logfoxWordmarkDark} alt="" width="174" height="64" />
+			</span>
 		</a>
 	</div>
 </div>
