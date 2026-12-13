@@ -1,12 +1,30 @@
 .site-footer {
+    margin-top: 2.75rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
+}
+
+.site-footer__main {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.65rem 1.5rem;
-    margin-top: 2.75rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
+}
+
+.site-footer__lockup {
+    display: inline-flex;
+    align-items: center;
+}
+
+.site-footer__logo {
+    height: 2.25rem;
+    width: auto;
+}
+
+html[data-theme='light'] .site-footer__logo--dark,
+html[data-theme='dark'] .site-footer__logo--light {
+    display: none;
 }
 
 .site-footer__icon,
@@ -37,6 +55,31 @@
     color: var(--docs-primary-bg);
 }
 
+/* Logfox wordmark row, centered under the project footer. */
+.site-footer__maintainer {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.85rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        opacity: 0.72;
+        transition: opacity 0.15s ease;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+}
+
+.site-footer__wordmark {
+    height: 1.05rem;
+    width: auto;
+}
+
 .pagination-links + .site-footer {
     margin-top: 1.75rem;
 }
@@ -49,4 +92,10 @@ html:has(.not-found-page) .site-footer {
 
 html:has(.splash-page) .site-footer {
     border-top: none;
+
+    .site-footer__maintainer {
+        border-top: none;
+        padding-top: 0.65rem;
+        margin-top: 0.35rem;
+    }
 }

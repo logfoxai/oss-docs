@@ -1,45 +1,39 @@
 ---
 import {Icon} from '@astrojs/starlight/components';
 import config from 'virtual:@logfox/oss-docs/config';
+import logfoxWordmarkLight from '../assets/logfox-wordmark-light.png?url';
+import logfoxWordmarkDark from '../assets/logfox-wordmark-dark.png?url';
 import '../styles/site-footer.css';
 
 const repoUrl = `https://github.com/${config.repo}`;
 ---
 
 <div class="site-footer not-content">
-	<a href="/" class="site-footer__lockup" aria-label={`${config.name} home`}>
-		<img class="site-footer__logo site-footer__logo--light" src={`/${config.name}-lockup-light.svg`} alt="" />
-		<img class="site-footer__logo site-footer__logo--dark" src={`/${config.name}-lockup-dark.svg`} alt={config.name} />
-	</a>
-	<nav class="site-footer__nav" aria-label="Site">
-		<a href="/getting-started/">
-			<Icon name="open-book" size="1rem" class="site-footer__icon" />
-			Docs
+	<div class="site-footer__main">
+		<a href="/" class="site-footer__lockup" aria-label={`${config.name} home`}>
+			<img class="site-footer__logo site-footer__logo--light" src={`/${config.name}-lockup-light.svg`} alt="" />
+			<img class="site-footer__logo site-footer__logo--dark" src={`/${config.name}-lockup-dark.svg`} alt={config.name} />
 		</a>
-		<a href={repoUrl} rel="noopener noreferrer">
-			<Icon name="github" size="1rem" class="site-footer__icon" />
-			GitHub
+		<nav class="site-footer__nav" aria-label="Site">
+			<a href="/getting-started/">
+				<Icon name="open-book" size="1rem" class="site-footer__icon" />
+				Docs
+			</a>
+			<a href={repoUrl} rel="noopener noreferrer">
+				<Icon name="github" size="1rem" class="site-footer__icon" />
+				GitHub
+			</a>
+			<a href={`${repoUrl}/blob/main/LICENSE`} rel="noopener noreferrer">
+				<Icon name="document" size="1rem" class="site-footer__icon" />
+				MIT
+			</a>
+		</nav>
+	</div>
+	<div class="site-footer__maintainer">
+		<a href="https://logfox.ai" rel="noopener noreferrer">
+			<img class="site-footer__wordmark site-footer__logo--light" src={logfoxWordmarkLight} alt="" width="174" height="64" />
+			<img class="site-footer__wordmark site-footer__logo--dark" src={logfoxWordmarkDark} alt="" width="174" height="64" />
+			<span class="sr-only">Maintained by Logfox</span>
 		</a>
-		<a href={`${repoUrl}/blob/main/LICENSE`} rel="noopener noreferrer">
-			<Icon name="document" size="1rem" class="site-footer__icon" />
-			MIT
-		</a>
-	</nav>
+	</div>
 </div>
-
-<style>
-	.site-footer__lockup {
-		display: inline-flex;
-		align-items: center;
-	}
-	.site-footer__logo {
-		height: 2.25rem;
-		width: auto;
-	}
-	:global(html[data-theme='light']) .site-footer__logo--dark {
-		display: none;
-	}
-	:global(html[data-theme='dark']) .site-footer__logo--light {
-		display: none;
-	}
-</style>
