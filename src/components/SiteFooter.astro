@@ -5,6 +5,8 @@ import logfoxTailLight from '../assets/logfox-tail-light.png?url';
 import logfoxTailDark from '../assets/logfox-tail-dark.png?url';
 import logfoxWordmarkLight from '../assets/logfox-wordmark-light.png?url';
 import logfoxWordmarkDark from '../assets/logfox-wordmark-dark.png?url';
+import logfoxAdLight from '../assets/logfox-ad-light.jpg?url';
+import logfoxAdDark from '../assets/logfox-ad-dark.jpg?url';
 import '../styles/site-footer.css';
 
 const repoUrl = `https://github.com/${config.repo}`;
@@ -12,19 +14,16 @@ const repoUrl = `https://github.com/${config.repo}`;
 
 <div class="site-footer not-content">
 	<aside class="logfox-promo" aria-label="Logfox">
-		<a href="https://logfox.ai" class="logfox-promo__mark" rel="noopener noreferrer" aria-label="Logfox">
-			<img class="logfox-tail logfox-tail--light" src={logfoxTailLight} alt="" width="60" height="70" />
-			<img class="logfox-tail logfox-tail--dark" src={logfoxTailDark} alt="" width="60" height="70" />
-		</a>
 		<div class="logfox-promo__copy">
-			<p class="logfox-promo__title">Plug and play monitoring for mission-critical software.</p>
-			<p class="logfox-promo__lead">
-				From the makers of {config.name}. Logfox fixes the root cause when something breaks, then adds the monitoring that would have caught it sooner.
-			</p>
+			<p class="logfox-promo__eyebrow">Logfox</p>
+			<p class="logfox-promo__title">Plug and play monitoring for <span>mission-critical</span> software.</p>
+			<p class="logfox-promo__lead">For teams who want to waste less time configuring and chasing alerts, without sacrificing reliability.</p>
+			<LinkButton href="https://logfox.ai/#early-access" rel="noopener noreferrer" icon="right-arrow">Get started</LinkButton>
 		</div>
-		<LinkButton href="https://logfox.ai/#early-access" rel="noopener noreferrer" icon="right-arrow" class="logfox-promo__cta">
-			Join the waitlist
-		</LinkButton>
+		<a href="https://logfox.ai" class="logfox-promo__shot" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+			<img class="logfox-promo__img logfox-promo__img--light" src={logfoxAdLight} alt="" width="1120" height="650" loading="lazy" decoding="async" />
+			<img class="logfox-promo__img logfox-promo__img--dark" src={logfoxAdDark} alt="" width="1120" height="650" loading="lazy" decoding="async" />
+		</a>
 	</aside>
 	<div class="site-footer__brand">
 		<a href="/" class="site-footer__lockup" aria-label={`${config.name} home`}>
