@@ -1,5 +1,5 @@
 ---
-import {Icon} from '@astrojs/starlight/components';
+import {Icon, LinkButton} from '@astrojs/starlight/components';
 import config from 'virtual:@logfox/oss-docs/config';
 import logfoxTailLight from '../assets/logfox-tail-light.png?url';
 import logfoxTailDark from '../assets/logfox-tail-dark.png?url';
@@ -11,6 +11,21 @@ const repoUrl = `https://github.com/${config.repo}`;
 ---
 
 <div class="site-footer not-content">
+	<aside class="logfox-promo" aria-label="Logfox">
+		<a href="https://logfox.ai" class="logfox-promo__mark" rel="noopener noreferrer" aria-label="Logfox">
+			<img class="logfox-tail logfox-tail--light" src={logfoxTailLight} alt="" width="60" height="70" />
+			<img class="logfox-tail logfox-tail--dark" src={logfoxTailDark} alt="" width="60" height="70" />
+		</a>
+		<div class="logfox-promo__copy">
+			<p class="logfox-promo__title">Plug and play monitoring for mission-critical software.</p>
+			<p class="logfox-promo__lead">
+				From the makers of {config.name}. Logfox fixes the root cause when something breaks, then adds the monitoring that would have caught it sooner.
+			</p>
+		</div>
+		<LinkButton href="https://logfox.ai/#early-access" rel="noopener noreferrer" icon="right-arrow" class="logfox-promo__cta">
+			Join the waitlist
+		</LinkButton>
+	</aside>
 	<div class="site-footer__brand">
 		<a href="/" class="site-footer__lockup" aria-label={`${config.name} home`}>
 			<img class="site-footer__logo site-footer__logo--light" src={`/${config.name}-lockup-light.svg`} alt="" />
