@@ -11,35 +11,33 @@ const repoUrl = `https://github.com/${config.repo}`;
 ---
 
 <div class="site-footer not-content">
-	<div class="site-footer__main">
+	<div class="site-footer__brand">
 		<a href="/" class="site-footer__lockup" aria-label={`${config.name} home`}>
 			<img class="site-footer__logo site-footer__logo--light" src={`/${config.name}-lockup-light.svg`} alt="" />
 			<img class="site-footer__logo site-footer__logo--dark" src={`/${config.name}-lockup-dark.svg`} alt={config.name} />
 		</a>
-		<nav class="site-footer__nav" aria-label="Site">
-			<a href="/getting-started/">
-				<Icon name="open-book" size="1rem" class="site-footer__icon" />
-				Docs
-			</a>
-			<a href={repoUrl} rel="noopener noreferrer">
-				<Icon name="github" size="1rem" class="site-footer__icon" />
-				GitHub
-			</a>
-			<a href={`${repoUrl}/blob/main/LICENSE`} rel="noopener noreferrer">
-				<Icon name="document" size="1rem" class="site-footer__icon" />
-				MIT
-			</a>
-		</nav>
-	</div>
-	<div class="site-footer__maintainer">
-		<a href="https://logfox.ai" rel="noopener noreferrer" aria-label="Maintained by Logfox">
-			<span class="site-footer__maintainer-label">Maintained by</span>
+		<a href="https://logfox.ai" class="site-footer__maintainer" rel="noopener noreferrer" aria-label="Maintained by Logfox">
+			Maintained by
 			<span class="site-footer__logfox" aria-hidden="true">
-				<img class="site-footer__logfox-tail site-footer__logo--light" src={logfoxTailLight} alt="" width="60" height="70" />
-				<img class="site-footer__logfox-tail site-footer__logo--dark" src={logfoxTailDark} alt="" width="60" height="70" />
-				<img class="site-footer__logfox-wordmark site-footer__logo--light" src={logfoxWordmarkLight} alt="" width="174" height="64" />
-				<img class="site-footer__logfox-wordmark site-footer__logo--dark" src={logfoxWordmarkDark} alt="" width="174" height="64" />
+				<img class="logfox-tail logfox-tail--light" src={logfoxTailLight} alt="" width="60" height="70" />
+				<img class="logfox-tail logfox-tail--dark" src={logfoxTailDark} alt="" width="60" height="70" />
+				<img class="site-footer__wordmark site-footer__logo--light" src={logfoxWordmarkLight} alt="" width="174" height="64" />
+				<img class="site-footer__wordmark site-footer__logo--dark" src={logfoxWordmarkDark} alt="" width="174" height="64" />
 			</span>
 		</a>
 	</div>
+	<nav class="site-footer__nav" aria-label="Site">
+		<a href="/getting-started/">
+			<Icon name="open-book" size="1rem" class="site-footer__icon" />
+			Docs
+		</a>
+		<a href={repoUrl} rel="noopener noreferrer">
+			<Icon name="github" size="1rem" class="site-footer__icon" />
+			GitHub
+		</a>
+		<a href={`${repoUrl}/blob/main/LICENSE`} rel="noopener noreferrer">
+			<Icon name="document" size="1rem" class="site-footer__icon" />
+			MIT
+		</a>
+	</nav>
 </div>

@@ -340,3 +340,46 @@ html[data-theme='light'] .cs-copy-btn.cs-copied:active,
     background: #7bee7b;
     box-shadow: none;
 }
+
+/* Logfox fox tail (header link, footer credit). Wags when its link is hovered, as on logfox.ai. */
+.logfox-tail {
+    display: block;
+    flex-shrink: 0;
+    height: var(--logfox-tail-height, 22px);
+    width: round(nearest, calc(60 / 70 * var(--logfox-tail-height, 22px)), 1px);
+    transform-origin: 96.67% 85%;
+}
+
+html[data-theme='light'] .logfox-tail--dark,
+html[data-theme='dark'] .logfox-tail--light {
+    display: none;
+}
+
+a:is(:hover, :focus-visible) .logfox-tail {
+    animation: logfox-tail-wag 0.9s ease-in-out;
+}
+
+@keyframes logfox-tail-wag {
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+    16% {
+        transform: rotate(-10deg);
+    }
+    42% {
+        transform: rotate(8deg);
+    }
+    66% {
+        transform: rotate(-5deg);
+    }
+    86% {
+        transform: rotate(2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a:is(:hover, :focus-visible) .logfox-tail {
+        animation: none;
+    }
+}

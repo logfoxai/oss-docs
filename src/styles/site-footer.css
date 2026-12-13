@@ -1,15 +1,19 @@
 .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem 1.5rem;
     margin-top: 2.75rem;
     padding-top: 1.15rem;
     border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
 }
 
-.site-footer__main {
+.site-footer__brand {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
 }
 
 .site-footer__lockup {
@@ -27,6 +31,29 @@ html[data-theme='dark'] .site-footer__logo--light {
     display: none;
 }
 
+/* "Maintained by" + the logfox.ai header logo, smaller. */
+.site-footer__maintainer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--cs-muted, var(--sl-color-gray-3));
+    text-decoration: none;
+}
+
+.site-footer__logfox {
+    --logfox-tail-height: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    line-height: 0;
+}
+
+.site-footer__wordmark {
+    height: var(--logfox-tail-height);
+    width: round(nearest, calc(174 / 64 * var(--logfox-tail-height)), 1px);
+}
+
 .site-footer__icon,
 .site-footer__icon svg {
     display: block;
@@ -40,6 +67,7 @@ html[data-theme='dark'] .site-footer__logo--light {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem 1.15rem;
+    min-height: 2.25rem;
 }
 
 .site-footer__nav a {
@@ -55,73 +83,6 @@ html[data-theme='dark'] .site-footer__logo--light {
     color: var(--docs-primary-bg);
 }
 
-/* Logfox wordmark row, centered under the project footer. */
-.site-footer__maintainer {
-    display: flex;
-    justify-content: center;
-    margin-top: 0.85rem;
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
-
-    a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        color: var(--cs-muted, var(--sl-color-gray-3));
-        font-size: 0.875rem;
-        text-decoration: none;
-    }
-}
-
-/* The logfox.ai header logo, smaller. */
-.site-footer__logfox {
-    --logfox-logo-height: 22px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    line-height: 0;
-}
-
-.site-footer__logfox-tail {
-    height: var(--logfox-logo-height);
-    width: round(nearest, calc(60 / 70 * var(--logfox-logo-height)), 1px);
-    transform-origin: 96.67% 85%;
-}
-
-.site-footer__logfox-wordmark {
-    height: var(--logfox-logo-height);
-    width: round(nearest, calc(174 / 64 * var(--logfox-logo-height)), 1px);
-}
-
-.site-footer__maintainer a:is(:hover, :focus-visible) .site-footer__logfox-tail {
-    animation: logfox-tail-wag 0.9s ease-in-out;
-}
-
-@keyframes logfox-tail-wag {
-    0%,
-    100% {
-        transform: rotate(0deg);
-    }
-    16% {
-        transform: rotate(-10deg);
-    }
-    42% {
-        transform: rotate(8deg);
-    }
-    66% {
-        transform: rotate(-5deg);
-    }
-    86% {
-        transform: rotate(2deg);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .site-footer__maintainer a:is(:hover, :focus-visible) .site-footer__logfox-tail {
-        animation: none;
-    }
-}
-
 .pagination-links + .site-footer {
     margin-top: 1.75rem;
 }
@@ -130,10 +91,4 @@ html:has(.splash-page) .site-footer {
     margin-top: 3.25rem;
     padding-top: 1.35rem;
     border-top: none;
-
-    .site-footer__maintainer {
-        border-top: none;
-        padding-top: 0.65rem;
-        margin-top: 0.35rem;
-    }
 }
