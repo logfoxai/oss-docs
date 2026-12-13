@@ -138,39 +138,12 @@ html:not([data-has-sidebar]):has(.not-found-page) {
         margin-block: 0.75rem 0;
         animation: not-found-fade-up 0.6s ease 0.18s both;
 
-        .sl-link-button {
-            font-family: var(--cs-font-heading);
-            font-size: 0.95rem;
-            letter-spacing: -0.01em;
-            padding: 0.6rem 1.2rem;
-            border-radius: 0.5rem;
-            min-height: 2.45rem;
-            border: none;
-            transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+        .sl-link-button svg {
+            transition: transform 0.15s ease;
+        }
 
-            svg {
-                transition: transform 0.15s ease;
-            }
-
-            &.sl-link-button--forward:hover svg {
-                transform: translateX(0.2rem);
-            }
-
-            &.primary {
-                font-weight: 600;
-                background: var(--cs-primary-bg);
-                color: var(--cs-primary-fg);
-
-                &:hover {
-                    background: var(--cs-primary-hover-bg);
-                    color: var(--cs-primary-hover-fg);
-                    transform: none;
-                }
-            }
-
-            &.secondary {
-                font-weight: 500;
-            }
+        .sl-link-button--forward:hover svg {
+            transform: translateX(0.2rem);
         }
     }
 }

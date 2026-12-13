@@ -1,90 +1,80 @@
 /*
- * Starlight LinkButton — pill CTAs using docs primary purple (no gradient).
+ * Starlight LinkButton in the logfox.ai button style. The fill is ::before and is the
+ * only thing that scales, so the label stays sharp.
  */
 
 .sl-link-button {
-    border-radius: 999px;
-    overflow: visible;
-}
-
-.sl-link-button.secondary {
+    --btn-scale: 1;
+    --btn-fill: transparent;
+    align-items: center;
+    background: transparent;
     border: none;
-}
+    border-radius: 0.625rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 510;
+    gap: 0.5rem;
+    isolation: isolate;
+    justify-content: center;
+    letter-spacing: normal;
+    padding: 0.7rem 1.25rem;
+    position: relative;
+    transition: color 0.15s ease;
+    white-space: nowrap;
 
-/* ─── Primary (solid --docs-primary-bg) ──────────────────────────────────── */
+    &::before {
+        background: var(--btn-fill);
+        border-radius: inherit;
+        content: '';
+        inset: 0;
+        position: absolute;
+        transform: scale(var(--btn-scale));
+        transition:
+            background 0.15s ease,
+            transform 0.14s ease-out;
+        z-index: -1;
+    }
 
-.sl-link-button.primary {
-    background: var(--docs-primary-bg);
-    border: none;
-    color: var(--docs-primary-fg);
-    transition:
-        background-color 0.15s ease,
-        box-shadow 0.15s ease,
-        color 0.15s ease;
-}
+    &:is(:hover, :focus-visible) {
+        --btn-scale: 1.025;
+    }
 
-html[data-theme='light'] .sl-link-button.primary:hover,
-[data-theme='light'] .sl-link-button.primary:hover {
-    background: color-mix(in srgb, var(--docs-primary-bg) 88%, #000);
-    color: var(--docs-primary-fg);
-}
+    &:active {
+        --btn-scale: 0.975;
+    }
 
-html[data-theme='dark'] .sl-link-button.primary:hover,
-[data-theme='dark'] .sl-link-button.primary:hover {
-    background: color-mix(in srgb, var(--docs-primary-bg) 92%, white);
-    color: var(--docs-primary-fg);
-}
+    /* LinkButton sizes its icon with font-size; size it to the label instead. */
+    svg {
+        flex-shrink: 0;
+        font-size: inherit;
+        height: 1.05em;
+        width: 1.05em;
+    }
 
-.sl-link-button.primary,
-.sl-link-button.primary:hover,
-.sl-link-button.primary:active {
-    box-shadow: none;
-}
+    &.primary,
+    &.primary:hover {
+        --btn-fill: var(--docs-btn-primary);
+        background: transparent;
+        color: var(--docs-btn-on-primary);
+    }
 
-.sl-link-button.primary:hover,
-.sl-link-button.primary:active {
-    transform: none;
-}
+    &.secondary,
+    &.secondary:hover {
+        --btn-fill: var(--ink);
+        color: var(--bg);
+        font-size: 0.9375rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 1.05rem;
+    }
 
-.sl-link-button.primary:focus-visible {
-    outline: 2px solid var(--docs-primary-bg);
-    outline-offset: 3px;
-}
+    &:focus-visible {
+        outline: 2px solid var(--docs-btn-primary);
+        outline-offset: 3px;
+    }
 
-/* ─── Secondary (pill; site-like border in light) ─────────────────────────── */
-
-html[data-theme='light'] .sl-link-button.secondary,
-[data-theme='light'] .sl-link-button.secondary {
-    background: var(--docs-elevated);
-    border: 1px solid var(--docs-border);
-    box-shadow: none;
-    color: var(--cs-ink);
-}
-
-html[data-theme='light'] .sl-link-button.secondary:hover,
-[data-theme='light'] .sl-link-button.secondary:hover {
-    background: color-mix(in srgb, var(--docs-elevated) 88%, var(--docs-primary-bg));
-    border-color: var(--docs-border);
-    box-shadow: none;
-}
-
-html[data-theme='dark'] .sl-link-button.secondary,
-[data-theme='dark'] .sl-link-button.secondary {
-    --cs-btn-fill: var(--docs-btn-dark-fill);
-    background: var(--cs-btn-fill);
-    border: none;
-    box-shadow: none;
-    color: var(--cs-ink);
-}
-
-html[data-theme='dark'] .sl-link-button.secondary:hover,
-[data-theme='dark'] .sl-link-button.secondary:hover {
-    --cs-btn-fill: var(--docs-btn-dark-fill-hover);
-    background: var(--cs-btn-fill);
-    box-shadow: none;
-}
-
-html[data-theme='dark'] .sl-link-button.secondary:active,
-[data-theme='dark'] .sl-link-button.secondary:active {
-    box-shadow: none;
+    @media (prefers-reduced-motion: reduce) {
+        &:is(:hover, :focus-visible, :active) {
+            --btn-scale: 1;
+        }
+    }
 }
