@@ -57,6 +57,7 @@ header.header > :not(.header-backdrop) {
             background 0.15s ease,
             box-shadow 0.2s ease,
             transform 0.14s ease-out;
+        transition-delay: 1ms; /* crbug.com/575916161 */
     }
 
     html:not([data-has-sidebar])[data-cs-scrolled] header.header site-search > button {

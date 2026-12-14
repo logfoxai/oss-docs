@@ -196,6 +196,7 @@ html:not([data-has-sidebar]):has(.splash-page) {
 
 .splash-page .splash-hero .splash-hero__actions .sl-link-button svg {
     transition: transform 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 .splash-page .splash-hero .splash-hero__actions .sl-link-button.sl-link-button--forward:hover svg {
