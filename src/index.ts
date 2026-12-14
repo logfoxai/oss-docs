@@ -55,7 +55,7 @@ export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
         devToolbar: {enabled: false},
         markdown: {
             processor: unified({
-                remarkPlugins: [remarkDropTitle, remarkStarlightMdLinks],
+                remarkPlugins: [remarkDropTitle, [remarkStarlightMdLinks, {repo}]],
                 rehypePlugins: [rehypeWrapTables],
             }),
         },
