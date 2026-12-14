@@ -186,7 +186,7 @@ html[data-theme='dark'],
     --docs-search-trigger-hover: color-mix(in srgb, var(--docs-search-field) 80%, var(--docs-text));
     --docs-search-trigger-rest: color-mix(in srgb, var(--docs-search-field) 55%, transparent);
     --docs-search-trigger-raised: var(--docs-search-field);
-    --docs-search-trigger-raised-hover: var(--docs-search-trigger);
+    --docs-search-trigger-raised-hover: color-mix(in srgb, var(--docs-search-field) 94%, var(--docs-text));
     --docs-search-trigger-raised-shadow: none;
 
     /* Mock frame edge, as on logfox.ai: a hairline that brightens toward the top-left. */

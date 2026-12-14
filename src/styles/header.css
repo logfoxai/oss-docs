@@ -66,12 +66,8 @@ header.header > :not(.header-backdrop) {
     }
 
     html:not([data-has-sidebar]) header.header site-search > button:is(:hover, :focus-visible) {
-        --search-fill: var(--docs-search-trigger-hover);
-        color: var(--sl-color-white);
-    }
-
-    html:not([data-has-sidebar])[data-cs-scrolled] header.header site-search > button:is(:hover, :focus-visible) {
         --search-fill: var(--docs-search-trigger-raised-hover);
+        color: var(--sl-color-white);
     }
 }
 
