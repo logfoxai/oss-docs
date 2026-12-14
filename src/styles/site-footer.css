@@ -5,23 +5,38 @@
     justify-content: space-between;
     gap: 0.65rem 1.5rem;
     margin-top: 2.75rem;
-    padding-top: 1.15rem;
-    border-top: 1px solid var(--cs-line, var(--sl-color-hairline));
 }
 
 /* Logfox ad: copy and CTA, with a product screenshot bleeding off the bottom-right edge. */
 .logfox-promo {
+    position: relative;
     display: grid;
     flex-basis: 100%;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     align-items: center;
     gap: 1.5rem;
     margin-bottom: 1.75rem;
-    overflow: hidden;
-    border-radius: 18px;
-    background:
-        radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--docs-btn-primary) 24%, transparent), transparent 60%),
-        color-mix(in srgb, var(--docs-btn-primary) 10%, var(--docs-bg));
+}
+
+/* Full-bleed rules: the shine sits over the section; the clipped shadow carries the hairline to the viewport edges. */
+.logfox-promo::before,
+.logfox-promo::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    height: 1px;
+    background: var(--docs-edge-shine);
+    box-shadow: 0 0 0 100vmax var(--docs-hairline);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+}
+
+.logfox-promo::before {
+    top: 0;
+}
+
+.logfox-promo::after {
+    bottom: 0;
 }
 
 .logfox-promo__copy {
@@ -29,7 +44,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
-    padding: 2rem 0 2rem 2rem;
+    padding: 2.5rem 0;
     container-type: inline-size;
 }
 
@@ -44,6 +59,7 @@
 
     span {
         color: var(--docs-btn-primary);
+        white-space: nowrap;
     }
 }
 
@@ -58,7 +74,8 @@
 .logfox-promo__shot {
     align-self: end;
     display: block;
-    margin: 2rem 0 0;
+    margin: 2.5rem 0 0;
+    overflow: hidden;
     line-height: 0;
 }
 
@@ -66,7 +83,12 @@
     width: 100%;
     min-width: 40rem;
     height: auto;
+    border: 1px solid transparent;
+    border-block-end: 0;
     border-top-left-radius: 12px;
+    background:
+        linear-gradient(var(--docs-bg), var(--docs-bg)) padding-box,
+        var(--docs-edge-shine) border-box;
 }
 
 html[data-theme='light'] .logfox-promo__img--dark,
@@ -81,11 +103,11 @@ html[data-theme='dark'] .logfox-promo__img--light {
     }
 
     .logfox-promo__copy {
-        padding: 1.5rem 1.5rem 0;
+        padding: 2rem 0 0;
     }
 
     .logfox-promo__shot {
-        margin: 1.5rem 0 0 1.5rem;
+        margin: 1.5rem 0 0;
     }
 }
 
@@ -169,6 +191,4 @@ html[data-theme='dark'] .site-footer__logo--light {
 
 html:has(.splash-page) .site-footer {
     margin-top: 3.25rem;
-    padding-top: 1.35rem;
-    border-top: none;
 }
