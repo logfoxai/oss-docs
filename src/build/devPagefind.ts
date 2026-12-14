@@ -62,7 +62,7 @@ export function devPagefindPlugin(outDir: string): Plugin {
         configureServer(server) {
             if (!pagefindIndexReady(outDir)) {
                 server.config.logger.warn(
-                    'Docs search index missing. Run `npm run astro:build` once and search works in dev.',
+                    'Docs search index missing. Run `astro build` once and search works in dev.',
                 );
             }
 
