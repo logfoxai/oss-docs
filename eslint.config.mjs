@@ -2,7 +2,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
     {
-        ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'fixture/**', '**/.astro/**', 'eslint.config.mjs'],
+        ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'example/**', '**/.astro/**', 'eslint.config.mjs'],
     },
     ...tseslint.configs.recommended,
     {

@@ -6,5 +6,5 @@ node_modules
 dist
 coverage
 *.tgz
-fixture/docs-site
-fixture/.astro
+example/docs-site
+example/.astro

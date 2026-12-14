@@ -16,14 +16,14 @@ import ossDocs from '@logfox/oss-docs';
 
 export default defineConfig(
     ossDocs({
-        name: 'busker',
-        site: 'https://busker.logfox.ai',
-        repo: 'logfoxai/busker',
-        description: 'Scripted cursor demos that click.',
-        ogImageAlt: 'busker — scripted cursor demos that click',
+        name: 'example',
+        site: 'https://example.logfox.ai',
+        repo: 'logfoxai/example',
+        description: 'One sentence about the project.',
+        ogImageAlt: 'example | One sentence about the project',
         search: {
-            lead: 'Search routines, markup, the API, styling, and more.',
-            suggestions: ['routines', 'markup', 'styling'],
+            lead: 'Search the guides, the API, and more.',
+            suggestions: ['install', 'api'],
         },
         sidebar: [{label: 'Introduction', items: [{label: 'Getting started', slug: 'getting-started'}]}],
     }),
@@ -63,9 +63,9 @@ import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
 ---
 
-<SplashPage title="busker — scripted cursor demos that click" description="…">
+<SplashPage title="example | One sentence about the project" description="…">
     <SplashHero meta={['Zero dependencies', 'MIT']}>
-        Product demos that really click
+        The headline
         <Fragment slot="lead">One or two sentences under the headline.</Fragment>
         <Fragment slot="actions"><!-- LinkButtons --></Fragment>
     </SplashHero>
@@ -89,9 +89,9 @@ Wraps `astro dev`: refuses to start when another dev server is on ports 4321–4
 ```bash
 npm ci
 npm run validate
-npm run fixture:dev
+npm run dev
 ```
 
-`fixture/` is a small site that uses the package the way a project would. `validate` builds it after lint, typecheck, and tests.
+`dev` builds the package and serves `example/`, a neutral site that uses the package the way a project would. `validate` builds it after lint, typecheck, and tests.
 
 Node-side code (the config, plugins, loader, CLI) compiles to `dist/`. Components, styles, fonts, and browser scripts ship as source from `src/` for the consuming site's Vite build to process.

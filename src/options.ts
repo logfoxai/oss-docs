@@ -2,13 +2,13 @@ import type {StarlightUserConfig} from '@astrojs/starlight/types';
 
 export interface OssDocsOptions {
     /**
-     * Project name as it appears in the lockup, e.g. `busker`. Brand assets in `assets/` follow it:
+     * Project name as it appears in the lockup, e.g. `example`. Brand assets in `assets/` follow it:
      * `<name>-lockup-light.svg`, `<name>-lockup-dark.svg`, `favicon.svg`, `og.png`.
      */
     name: string;
-    /** Production origin, e.g. `https://busker.logfox.ai`. */
+    /** Production origin, e.g. `https://example.logfox.ai`. */
     site: string;
-    /** GitHub `owner/repo`, e.g. `logfoxai/busker`. */
+    /** GitHub `owner/repo`, e.g. `logfoxai/example`. */
     repo: string;
     description: string;
     ogImageAlt: string;

@@ -47,5 +47,5 @@ jobs:
       - name: Test
         run: npm test
 
-      - name: Fixture site
-        run: npm run fixture:build
+      - name: Example site
+        run: npm run example:build
