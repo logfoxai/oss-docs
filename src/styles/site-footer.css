@@ -75,16 +75,8 @@
     width: 100%;
     min-width: 40rem;
     height: auto;
-    border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-    border-right: 0;
-    border-bottom: 0;
     border-top-left-radius: 12px;
-    box-shadow: 0 18px 48px hsl(228 30% 10% / 0.28);
-    transition: transform 0.3s ease;
-}
-
-.logfox-promo:hover .logfox-promo__img {
-    transform: translate(-4px, -4px);
+    box-shadow: 0 0 48px color-mix(in srgb, var(--docs-btn-primary) 22%, transparent);
 }
 
 html[data-theme='light'] .logfox-promo__img--dark,
@@ -104,12 +96,6 @@ html[data-theme='dark'] .logfox-promo__img--light {
 
     .logfox-promo__shot {
         margin: 1.5rem 0 0 1.5rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .logfox-promo:hover .logfox-promo__img {
-        transform: none;
     }
 }
 
