@@ -8,12 +8,13 @@
 }
 
 .docs-support {
+    position: relative;
     display: flex;
     flex-basis: 100%;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.25rem;
-    padding-bottom: 2.25rem;
+    padding-block: 2.25rem;
 }
 
 .docs-support__icon {
@@ -49,19 +50,21 @@
     margin-bottom: 1.75rem;
 }
 
-/* Full-bleed rules: the shine sits over the section; the clipped shadow carries the hairline to the viewport edges. */
+/* Full-bleed rules: the clipped shadow carries the hairline to the viewport edges. */
+.docs-support::before,
 .logfox-promo::before,
 .logfox-promo::after {
     content: '';
     position: absolute;
     inset-inline: 0;
     height: 1px;
-    background: var(--docs-edge-shine);
+    background: var(--docs-hairline);
     box-shadow: 0 0 0 100vmax var(--docs-hairline);
     clip-path: inset(0 -100vmax);
     pointer-events: none;
 }
 
+.docs-support::before,
 .logfox-promo::before {
     top: 0;
 }
