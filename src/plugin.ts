@@ -3,6 +3,7 @@ import type {StarlightPlugin} from '@astrojs/starlight/types';
 import type {Plugin} from 'vite';
 import {type OssDocsOptions, type OssDocsRuntimeConfig, toRuntimeConfig} from './options.ts';
 import {devPagefindPlugin} from './build/devPagefind.ts';
+import {releaseVersion} from './build/releaseVersion.ts';
 import {writePagefindShim} from './build/writePagefindShim.ts';
 import {packageSrc} from './paths.ts';
 
@@ -40,7 +41,8 @@ export function ossDocsPlugin(options: OssDocsOptions): StarlightPlugin {
                     name: '@logfox/oss-docs',
                     hooks: {
                         'astro:config:setup'({command, config, injectRoute, updateConfig}) {
-                            const plugins = [virtualConfigPlugin(toRuntimeConfig(options))];
+                            const version = releaseVersion(fileURLToPath(config.root));
+                            const plugins = [virtualConfigPlugin(toRuntimeConfig(options, version))];
 
                             if (command === 'dev') plugins.push(devPagefindPlugin(fileURLToPath(config.outDir)));
 

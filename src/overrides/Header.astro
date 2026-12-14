@@ -4,6 +4,7 @@
  * Search + theme live in the mobile drawer (MobileMenuFooter).
  */
 import config from 'virtual:starlight/user-config';
+import ossDocs from 'virtual:@logfox/oss-docs/config';
 
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import MobileMenuToggle from 'virtual:starlight/components/MobileMenuToggle';
@@ -23,6 +24,18 @@ const shouldRenderSearch =
 <div class="header">
 	<div class="title-wrapper sl-flex">
 		<SiteTitle />
+		{
+			ossDocs.version && (
+				<a
+					class="header-version"
+					href={`https://github.com/${ossDocs.repo}/releases/tag/${ossDocs.version}`}
+					rel="noopener noreferrer"
+					aria-label={`Release ${ossDocs.version}`}
+				>
+					{ossDocs.version}
+				</a>
+			)
+		}
 		<span class="header-divider" aria-hidden="true"></span>
 		<a href="https://logfox.ai" class="header-logfox" rel="noopener noreferrer" aria-label="Logfox">
 			<img class="logfox-tail logfox-tail--light" src={logfoxTailLight} alt="" width="60" height="70" />
@@ -68,6 +81,23 @@ const shouldRenderSearch =
 			flex: 0 1 auto;
 			align-items: center;
 			gap: 0.75rem;
+		}
+
+		.header-version {
+			flex-shrink: 0;
+			padding: 0.1rem 0.4rem;
+			border-radius: 999px;
+			background: color-mix(in srgb, var(--ink) 6%, transparent);
+			color: var(--sl-color-gray-3);
+			font-family: var(--sl-font-mono);
+			font-size: 0.6875rem;
+			line-height: 1.4;
+			text-decoration: none;
+			transition: color 0.15s ease;
+		}
+
+		.header-version:hover {
+			color: var(--sl-color-white);
 		}
 
 		/* As between the page links and the tools on logfox.ai. */

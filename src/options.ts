@@ -25,8 +25,10 @@ export interface OssDocsRuntimeConfig {
     name: string;
     repo: string;
     search: OssDocsOptions['search'];
+    /** Latest release tag, e.g. `v4.2.1`; absent before the first release or without git tags. */
+    version?: string;
 }
 
-export function toRuntimeConfig({name, repo, search}: OssDocsOptions): OssDocsRuntimeConfig {
-    return {name, repo, search};
+export function toRuntimeConfig({name, repo, search}: OssDocsOptions, version?: string): OssDocsRuntimeConfig {
+    return {name, repo, search, version};
 }
