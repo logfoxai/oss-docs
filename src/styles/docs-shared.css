@@ -321,6 +321,7 @@ html[data-theme='light'],
     white-space: nowrap;
     cursor: pointer;
     transition: background 120ms ease, color 120ms ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 .cs-copy-btn .cs-copy-icon {

@@ -20,6 +20,7 @@
     padding: 0.7rem 1.25rem;
     position: relative;
     transition: color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
     white-space: nowrap;
 
     &::before {
@@ -32,6 +33,7 @@
         transition:
             background 0.15s ease,
             transform 0.14s ease-out;
+        transition-delay: 1ms; /* crbug.com/575916161 */
         z-index: -1;
     }
 

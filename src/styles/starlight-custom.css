@@ -527,6 +527,7 @@ html[data-has-toc] {
         justify-content: flex-start;
         gap: 0.55rem;
         transition: color 0.15s ease;
+        transition-delay: 1ms; /* crbug.com/575916161 */
     }
 
     header.header site-search > button::before {
@@ -540,6 +541,7 @@ html[data-has-toc] {
         transition:
             background 0.15s ease,
             transform 0.14s ease-out;
+        transition-delay: 1ms; /* crbug.com/575916161 */
     }
 
     header.header site-search > button:is(:hover, :focus-visible) {
@@ -629,6 +631,7 @@ header.header .social-icons a {
     /* Neutral — Starlight defaults social icons to accent. */
     color: var(--sl-color-white);
     transition: color 120ms ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 header.header .social-icons a[href*='github']:hover {
@@ -638,6 +641,7 @@ header.header .social-icons a[href*='github']:hover {
 /* Mobile drawer — same social targets as header. */
 .cs-mobile-menu-tools .social-icons a {
     transition: color 120ms ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 .cs-mobile-menu-tools .social-icons a[href*='github']:hover {
@@ -652,6 +656,7 @@ header.header .social-icons a svg,
 .cs-mobile-menu-tools .social-icons a svg {
     display: block;
     transition: transform 140ms ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
     transform-origin: center;
 }
 
@@ -819,6 +824,7 @@ site-search dialog[open] .dialog-frame {
     color: transparent;
     overflow: hidden;
     transition: background-color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 /*
@@ -919,6 +925,7 @@ site-search dialog[open] .cs-search-idle {
         background-color 0.15s ease,
         color 0.15s ease,
         transform 140ms ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 .cs-search-idle__chips button:hover,
@@ -1127,6 +1134,7 @@ site-search dialog::backdrop {
         center / contain no-repeat;
     background-color: var(--sl-color-gray-2);
     transition: background-color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 [data-cs-pagefind-root] .pagefind-ui__search-clear:hover:not(:focus):not(:focus-visible):not(:active)::before {
@@ -1285,6 +1293,7 @@ site-search dialog[open] .search-container {
     transition:
         background-color 0.15s ease,
         color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 [data-cs-pagefind-root] .pagefind-ui__button:is(:hover, [data-cs-search-selected='true']) {
@@ -2041,6 +2050,7 @@ html[data-theme='light'] .expressive-code .cs-code-file {
     overflow: visible !important;
     cursor: pointer;
     transition: background 120ms ease, color 120ms ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 .expressive-code .frame.has-title .copy button.cs-copy-btn > div,
@@ -2247,6 +2257,7 @@ html[data-has-sidebar] .pagination-links a {
     transition:
         background 0.15s ease,
         color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 html[data-has-sidebar] .pagination-links a:hover {
@@ -2268,6 +2279,7 @@ html[data-has-sidebar] .pagination-links a > span {
     line-height: 1.35;
     text-transform: uppercase;
     transition: color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 html[data-has-sidebar] .pagination-links .link-title {
@@ -2279,6 +2291,7 @@ html[data-has-sidebar] .pagination-links .link-title {
     line-height: 1.3;
     text-transform: none;
     transition: color 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 html[data-has-sidebar] .pagination-links svg {
@@ -2290,6 +2303,7 @@ html[data-has-sidebar] .pagination-links svg {
         color 0.15s ease,
         opacity 0.15s ease,
         transform 0.15s ease;
+    transition-delay: 1ms; /* crbug.com/575916161 */
 }
 
 html[data-has-sidebar] .pagination-links a:hover svg {
