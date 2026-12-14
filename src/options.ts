@@ -1,4 +1,5 @@
 import type {StarlightUserConfig} from '@astrojs/starlight/types';
+import {firstSidebarHref} from './firstSidebarHref.ts';
 
 export interface OssDocsOptions {
     /**
@@ -25,10 +26,15 @@ export interface OssDocsRuntimeConfig {
     name: string;
     repo: string;
     search: OssDocsOptions['search'];
+    /** First page in the sidebar. */
+    docsHref: string;
     /** Latest release tag, e.g. `v4.2.1`; absent before the first release or without git tags. */
     version?: string;
 }
 
-export function toRuntimeConfig({name, repo, search}: OssDocsOptions, version?: string): OssDocsRuntimeConfig {
-    return {name, repo, search, version};
+export function toRuntimeConfig(
+    {name, repo, search, sidebar}: OssDocsOptions,
+    version?: string,
+): OssDocsRuntimeConfig {
+    return {name, repo, search, docsHref: firstSidebarHref(sidebar), version};
 }

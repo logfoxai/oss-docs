@@ -31,18 +31,37 @@ export function toStarlightSlug(filePath: string, url: string): string | null {
     return slug ? `/${slug}/${hash}` : `/${hash}`;
 }
 
+/** `../../../README.md` → the file on GitHub, or null when the link stays inside the guides. */
+export function toRepoUrl(filePath: string, url: string, repo: string): string | null {
+    const docsRoot = docsRootOf(filePath);
+
+    if (!docsRoot || /^([a-z][a-z0-9+.-]*:|[/#])/i.test(url)) return null;
+
+    const hashIndex = url.indexOf('#');
+    const pathPart = hashIndex === -1 ? url : url.slice(0, hashIndex);
+    const hash = hashIndex === -1 ? '' : url.slice(hashIndex);
+    const repoRoot = path.resolve(docsRoot, '../../..');
+    const targetPath = path.resolve(path.dirname(filePath), pathPart);
+
+    if (targetPath.startsWith(docsRoot) || !targetPath.startsWith(`${repoRoot}${path.sep}`)) return null;
+
+    const repoPath = path.relative(repoRoot, targetPath).split(path.sep).join('/');
+
+    return `https://github.com/${repo}/blob/main/${repoPath}${hash}`;
+}
+
 /**
- * Guides link to each other as `./page.md` so they work on GitHub; rewrite those
- * to Starlight slugs at build time.
+ * Guides link as `./page.md` and `../../README.md` so they work on GitHub; rewrite those
+ * to Starlight slugs and GitHub URLs at build time.
  */
-export function remarkStarlightMdLinks(): (tree: Root, file: VFile) => void {
+export function remarkStarlightMdLinks({repo}: {repo: string}): (tree: Root, file: VFile) => void {
     return (tree: Root, file: VFile): void => {
         const filePath = file.path;
 
         if (!docsRootOf(filePath)) return;
 
         visit(tree, 'link', (link) => {
-            const rewritten = toStarlightSlug(filePath, link.url);
+            const rewritten = toStarlightSlug(filePath, link.url) ?? toRepoUrl(filePath, link.url, repo);
 
             if (rewritten) link.url = rewritten;
         });

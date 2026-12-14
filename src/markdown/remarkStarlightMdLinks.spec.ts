@@ -2,7 +2,7 @@ import path from 'node:path';
 import {test} from 'kizu';
 import type {Root} from 'mdast';
 import {VFile} from 'vfile';
-import {remarkStarlightMdLinks, toStarlightSlug} from './remarkStarlightMdLinks.ts';
+import {remarkStarlightMdLinks, toRepoUrl, toStarlightSlug} from './remarkStarlightMdLinks.ts';
 
 const docs = path.join('/repo', 'src', 'content', 'docs');
 const guide = path.join(docs, 'getting-started.md');
@@ -27,18 +27,43 @@ test('toStarlightSlug leaves other links alone', (assert) => {
     assert.equal(toStarlightSlug(path.join('/repo', 'README.md'), './docs.md'), null);
 });
 
+test('toRepoUrl sends links outside the guides to the file on GitHub', (assert) => {
+    assert.equal(
+        toRepoUrl(guide, '../../../skills/example/SKILL.md', 'logfoxai/example'),
+        'https://github.com/logfoxai/example/blob/main/skills/example/SKILL.md',
+    );
+    assert.equal(
+        toRepoUrl(guide, '../../../README.md#install', 'logfoxai/example'),
+        'https://github.com/logfoxai/example/blob/main/README.md#install',
+    );
+});
+
+test('toRepoUrl leaves guide, absolute, and out-of-repo links alone', (assert) => {
+    assert.equal(toRepoUrl(guide, './markup.md', 'logfoxai/example'), null);
+    assert.equal(toRepoUrl(guide, './image.png', 'logfoxai/example'), null);
+    assert.equal(toRepoUrl(guide, 'https://example.com/a.md', 'logfoxai/example'), null);
+    assert.equal(toRepoUrl(guide, '/markup/', 'logfoxai/example'), null);
+    assert.equal(toRepoUrl(guide, '#targets', 'logfoxai/example'), null);
+    assert.equal(toRepoUrl(guide, '../../../../elsewhere.md', 'logfoxai/example'), null);
+});
+
 test('remarkStarlightMdLinks rewrites links only in guides', (assert) => {
-    const tree = (): Root => ({
+    const tree = (url: string): Root => ({
         type: 'root',
-        children: [{type: 'paragraph', children: [{type: 'link', url: './markup.md', children: []}]}],
+        children: [{type: 'paragraph', children: [{type: 'link', url, children: []}]}],
     });
     const linkUrl = (root: Root): unknown => JSON.stringify(root).match(/"url":"([^"]+)"/)?.[1];
+    const plugin = remarkStarlightMdLinks({repo: 'logfoxai/example'});
 
-    const inGuide = tree();
-    remarkStarlightMdLinks()(inGuide, new VFile({path: guide}));
+    const inGuide = tree('./markup.md');
+    plugin(inGuide, new VFile({path: guide}));
     assert.equal(linkUrl(inGuide), '/markup/');
 
-    const elsewhere = tree();
-    remarkStarlightMdLinks()(elsewhere, new VFile({path: '/repo/src/pages/index.md'}));
+    const toRepo = tree('../../../README.md');
+    plugin(toRepo, new VFile({path: guide}));
+    assert.equal(linkUrl(toRepo), 'https://github.com/logfoxai/example/blob/main/README.md');
+
+    const elsewhere = tree('./markup.md');
+    plugin(elsewhere, new VFile({path: '/repo/src/pages/index.md'}));
     assert.equal(linkUrl(elsewhere), './markup.md');
 });
