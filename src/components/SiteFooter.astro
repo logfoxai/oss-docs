@@ -15,14 +15,14 @@ const repoUrl = `https://github.com/${config.repo}`;
 
 <div class="site-footer not-content">
 	<aside class="docs-support" aria-label="Support">
-		<Icon name="discord" size="1.75rem" class="docs-support__icon" />
 		<div class="docs-support__copy">
 			<p class="docs-support__title">Need help with {config.name}?</p>
+			<p class="docs-support__lead">Ask in the Logfox Discord, where the team behind {config.name} hangs out.</p>
 			<p class="docs-support__lead">
-				Ask in the Logfox Discord, where the team behind {config.name} hangs out. Found a bug? <a href={`${repoUrl}/issues`} rel="noopener noreferrer">Open a GitHub issue</a>.
+				Found a bug? <a href={`${repoUrl}/issues`} rel="noopener noreferrer">Open a GitHub issue</a>.
 			</p>
 		</div>
-		<LinkButton href={LOGFOX_DISCORD_URL} rel="noopener noreferrer" variant="secondary" icon="external">Join the Discord</LinkButton>
+		<LinkButton href={LOGFOX_DISCORD_URL} rel="noopener noreferrer" variant="secondary" icon="discord" iconPlacement="start">Join the Discord</LinkButton>
 	</aside>
 	<aside class="logfox-promo" aria-label="Logfox">
 		<div class="logfox-promo__copy">
