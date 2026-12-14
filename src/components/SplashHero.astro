@@ -1,0 +1,24 @@
+---
+/**
+ * Home hero. Default slot: the headline. `lead` slot: the paragraph under it.
+ * `actions` slot: LinkButtons. `meta`: short facts in a dotted row.
+ */
+interface Props {
+    meta?: string[];
+}
+
+const {meta = []} = Astro.props;
+---
+
+<section class="splash-hero">
+    <h1 id="_top" class="splash-hero__headline" data-page-title><slot /></h1>
+    <h2 class="splash-hero__lead"><slot name="lead" /></h2>
+    <div class="splash-hero__cta">
+        <div class="splash-hero__actions"><slot name="actions" /></div>
+        {meta.length > 0 && (
+            <ul class="splash-hero__meta">
+                {meta.map((fact) => <li>{fact}</li>)}
+            </ul>
+        )}
+    </div>
+</section>

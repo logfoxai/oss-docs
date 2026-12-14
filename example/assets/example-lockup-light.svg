@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="2 0 120 56" role="img" aria-label="example">
+  <g fill="none" stroke="#10131a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="13" width="24" height="30" rx="5"/>
+    <path d="M10 23h12M10 29h12M10 35h7"/>
+  </g>
+  <text x="38" y="35.5" fill="#10131a" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.4">example</text>
+</svg>

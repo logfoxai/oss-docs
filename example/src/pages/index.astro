@@ -1,0 +1,34 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '../../../src/components/CodeTabs.astro';
+import SplashHero from '../../../src/components/SplashHero.astro';
+import SplashPage from '../../../src/components/SplashPage.astro';
+
+const files = [
+    {id: 'config', label: 'astro.config.mjs', lang: 'js', code: "import ossDocs from '@logfox/oss-docs';"},
+    {id: 'page', label: 'index.astro', lang: 'astro', code: '<SplashPage title="…" description="…" />'},
+];
+---
+
+<SplashPage title="example | oss-docs" description="An example site built with @logfox/oss-docs.">
+    <SplashHero meta={['One import', 'MIT']}>
+        A docs site in one import
+        <Fragment slot="lead">Everything a Logfox OSS site shares: header, search, theme, footer, and 404.</Fragment>
+        <Fragment slot="actions">
+            <LinkButton href="/getting-started/" variant="primary" icon="right-arrow" class="sl-link-button--forward">
+                Get started
+            </LinkButton>
+            <LinkButton href="https://github.com/logfoxai/oss-docs" variant="secondary" icon="github">GitHub</LinkButton>
+        </Fragment>
+    </SplashHero>
+    <div class="splash-home">
+        <section class="splash__code">
+            <h2>Code tabs</h2>
+            <CodeTabs files={files} />
+        </section>
+        <section class="splash__prose">
+            <h2>Prose</h2>
+            <p>Home sections share these styles.</p>
+        </section>
+    </div>
+</SplashPage>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ink { color: #10131a; }
+    @media (prefers-color-scheme: dark) { .ink { color: #f4f6fb; } }
+  </style>
+  <g class="ink" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="8" width="36" height="48" rx="8"/>
+    <path d="M23 24h18M23 33h18M23 42h10"/>
+  </g>
+</svg>

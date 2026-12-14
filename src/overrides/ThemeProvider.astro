@@ -1,0 +1,8 @@
+---
+import {THEME_STORAGE_KEY, resolveTheme} from '../client/theme.ts';
+
+const setThemeScript = `document.documentElement.dataset.theme = (${resolveTheme.toString()})(${JSON.stringify(THEME_STORAGE_KEY)});`;
+---
+
+{/* Inline so the theme is set before first paint. */}
+<script is:inline set:html={setThemeScript} />

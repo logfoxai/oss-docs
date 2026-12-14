@@ -1,0 +1,80 @@
+/*
+ * Starlight LinkButton in the logfox.ai button style. The fill is ::before and is the
+ * only thing that scales, so the label stays sharp.
+ */
+
+.sl-link-button {
+    --btn-scale: 1;
+    --btn-fill: transparent;
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 0.625rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 510;
+    gap: 0.5rem;
+    isolation: isolate;
+    justify-content: center;
+    letter-spacing: normal;
+    padding: 0.7rem 1.25rem;
+    position: relative;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+
+    &::before {
+        background: var(--btn-fill);
+        border-radius: inherit;
+        content: '';
+        inset: 0;
+        position: absolute;
+        transform: scale(var(--btn-scale));
+        transition:
+            background 0.15s ease,
+            transform 0.14s ease-out;
+        z-index: -1;
+    }
+
+    &:is(:hover, :focus-visible) {
+        --btn-scale: 1.025;
+    }
+
+    &:active {
+        --btn-scale: 0.975;
+    }
+
+    /* LinkButton sizes its icon with font-size; size it to the label instead. */
+    svg {
+        flex-shrink: 0;
+        font-size: inherit;
+        height: 1.05em;
+        width: 1.05em;
+    }
+
+    &.primary,
+    &.primary:hover {
+        --btn-fill: var(--docs-btn-primary);
+        background: transparent;
+        color: var(--docs-btn-on-primary);
+    }
+
+    &.secondary,
+    &.secondary:hover {
+        --btn-fill: var(--ink);
+        color: var(--bg);
+        font-size: 0.9375rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 1.05rem;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--docs-btn-primary);
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &:is(:hover, :focus-visible, :active) {
+            --btn-scale: 1;
+        }
+    }
+}

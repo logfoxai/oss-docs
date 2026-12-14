@@ -1,0 +1,9 @@
+---
+import config from 'virtual:@logfox/oss-docs/config';
+import NotFoundHero from '../components/NotFoundHero.astro';
+import SplashPage from '../components/SplashPage.astro';
+---
+
+<SplashPage title={`Page not found | ${config.name}`} pagefind={false}>
+	<NotFoundHero />
+</SplashPage>
