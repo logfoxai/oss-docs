@@ -18,11 +18,10 @@
     gap: 1.5rem;
     margin-bottom: 1.75rem;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--docs-btn-primary) 22%, transparent);
     border-radius: 18px;
     background:
-        radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--docs-btn-primary) 16%, transparent), transparent 60%),
-        color-mix(in srgb, var(--docs-btn-primary) 5%, var(--docs-bg));
+        radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, var(--docs-btn-primary) 24%, transparent), transparent 60%),
+        color-mix(in srgb, var(--docs-btn-primary) 10%, var(--docs-bg));
 }
 
 .logfox-promo__copy {
@@ -68,7 +67,6 @@
     min-width: 40rem;
     height: auto;
     border-top-left-radius: 12px;
-    box-shadow: 0 0 120px 12px color-mix(in srgb, var(--docs-btn-primary) 38%, transparent);
 }
 
 html[data-theme='light'] .logfox-promo__img--dark,
