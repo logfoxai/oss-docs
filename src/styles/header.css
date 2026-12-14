@@ -44,6 +44,37 @@ header.header > :not(.header-backdrop) {
     position: absolute;
 }
 
+/* Search pill: quiet over the hero, raised above the page content once scrolled. */
+@media (min-width: 50rem) {
+    html:not([data-has-sidebar]) header.header site-search > button {
+        --search-fill: var(--docs-search-trigger-rest);
+        color: var(--sl-color-gray-3);
+    }
+
+    html:not([data-has-sidebar]) header.header site-search > button::before {
+        box-shadow: var(--search-shadow, none);
+        transition:
+            background 0.15s ease,
+            box-shadow 0.2s ease,
+            transform 0.14s ease-out;
+    }
+
+    html:not([data-has-sidebar])[data-cs-scrolled] header.header site-search > button {
+        --search-fill: var(--docs-search-trigger-raised);
+        --search-shadow: var(--docs-search-trigger-raised-shadow);
+        color: var(--sl-color-gray-2);
+    }
+
+    html:not([data-has-sidebar]) header.header site-search > button:is(:hover, :focus-visible) {
+        --search-fill: var(--docs-search-trigger-hover);
+        color: var(--sl-color-white);
+    }
+
+    html:not([data-has-sidebar])[data-cs-scrolled] header.header site-search > button:is(:hover, :focus-visible) {
+        --search-fill: var(--docs-search-trigger-raised-hover);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .header-backdrop__blur {
         display: none;

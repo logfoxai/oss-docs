@@ -110,6 +110,11 @@ html[data-theme='light'],
     /* Header search trigger; reads against the frosted header. */
     --docs-search-trigger: hsl(228, 14%, 85%);
     --docs-search-trigger-hover: hsl(228, 14%, 80%);
+    /* Home page: rest sits over the hero, raised floats over content once scrolled. */
+    --docs-search-trigger-rest: hsl(228, 14%, 92%);
+    --docs-search-trigger-raised: #ffffff;
+    --docs-search-trigger-raised-hover: hsl(228, 14%, 96%);
+    --docs-search-trigger-raised-shadow: 0 0 0 1px rgb(20 22 40 / 0.1), 0 6px 18px rgb(20 22 40 / 0.14);
     --docs-search-item: var(--docs-code-bg);
     --docs-search-hover: color-mix(in srgb, var(--docs-primary-bg) 34%, var(--docs-search-item));
     --docs-search-hover-fg: var(--docs-text);
@@ -179,6 +184,10 @@ html[data-theme='dark'],
     --docs-search-field: color-mix(in srgb, var(--docs-search-inner) 93%, white);
     --docs-search-trigger: color-mix(in srgb, var(--docs-search-field) 88%, var(--docs-text));
     --docs-search-trigger-hover: color-mix(in srgb, var(--docs-search-field) 80%, var(--docs-text));
+    --docs-search-trigger-rest: color-mix(in srgb, var(--docs-search-field) 55%, transparent);
+    --docs-search-trigger-raised: color-mix(in srgb, var(--docs-search-field) 82%, var(--docs-text));
+    --docs-search-trigger-raised-hover: color-mix(in srgb, var(--docs-search-field) 76%, var(--docs-text));
+    --docs-search-trigger-raised-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 8px 24px rgb(0 0 0 / 0.55);
 
     /* Mock frame edge, as on logfox.ai: a hairline that brightens toward the top-left. */
     --docs-hairline: rgb(255 255 255 / 0.08);
