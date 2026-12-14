@@ -50,17 +50,18 @@
     margin-bottom: 1.75rem;
 }
 
-/* Full-bleed rules: the clipped shadow carries the hairline to the viewport edges. */
+/*
+ * Full-bleed rules, trimmed by Starlight's `.content-panel { overflow-x: clip }`. A spread shadow
+ * would overlap the buttons, and Chrome repaints it a different shade while they animate.
+ */
 .docs-support::before,
 .logfox-promo::before,
 .logfox-promo::after {
     content: '';
     position: absolute;
-    inset-inline: 0;
+    inset-inline: -100vmax;
     height: 1px;
     background: var(--docs-hairline);
-    box-shadow: 0 0 0 100vmax var(--docs-hairline);
-    clip-path: inset(0 -100vmax);
     pointer-events: none;
 }
 
