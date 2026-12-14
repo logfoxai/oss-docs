@@ -613,7 +613,7 @@ html[data-theme='light'] header.header site-search > button .cs-search-kbd {
     }
 }
 
-/* Header right icons — GitHub, theme toggle */
+/* Header right icons — GitHub, Discord, theme toggle */
 header.header .social-icons::after {
     display: none;
     content: none;
@@ -644,6 +644,10 @@ header.header .social-icons a[href*='github']:hover {
     color: var(--sl-color-gray-3);
 }
 
+:is(header.header, .cs-mobile-menu-tools) .social-icons a[href*='discord']:hover {
+    color: #5865f2;
+}
+
 header.header .social-icons a svg,
 .cs-mobile-menu-tools .social-icons a svg {
     display: block;
@@ -661,6 +665,37 @@ header.header .social-icons a:hover svg,
     transform: scale(1.14);
 }
 
+:is(header.header, .cs-mobile-menu-tools) .social-icons a[href*='discord']:hover svg {
+    animation: cs-discord-shudder 480ms ease-in-out;
+}
+
+@keyframes cs-discord-shudder {
+    0%,
+    100% {
+        transform: scale(1.14) rotate(0deg);
+    }
+
+    18% {
+        transform: scale(1.14) rotate(-11deg);
+    }
+
+    36% {
+        transform: scale(1.14) rotate(9deg);
+    }
+
+    54% {
+        transform: scale(1.14) rotate(-7deg);
+    }
+
+    72% {
+        transform: scale(1.14) rotate(5deg);
+    }
+
+    88% {
+        transform: scale(1.14) rotate(-2deg);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     header.header .social-icons a svg,
     .cs-mobile-menu-tools .social-icons a svg {
@@ -670,6 +705,10 @@ header.header .social-icons a:hover svg,
     header.header .social-icons a:hover svg,
     .cs-mobile-menu-tools .social-icons a:hover svg {
         transform: none;
+    }
+
+    :is(header.header, .cs-mobile-menu-tools) .social-icons a[href*='discord']:hover svg {
+        animation: none;
     }
 }
 

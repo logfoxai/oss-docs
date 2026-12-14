@@ -7,12 +7,23 @@ import logfoxWordmarkLight from '../assets/logfox-wordmark-light.png?url';
 import logfoxWordmarkDark from '../assets/logfox-wordmark-dark.png?url';
 import logfoxAdLight from '../assets/logfox-ad-light.jpg?url';
 import logfoxAdDark from '../assets/logfox-ad-dark.jpg?url';
+import {LOGFOX_DISCORD_URL} from '../logfox.ts';
 import '../styles/site-footer.css';
 
 const repoUrl = `https://github.com/${config.repo}`;
 ---
 
 <div class="site-footer not-content">
+	<aside class="docs-support" aria-label="Support">
+		<Icon name="discord" size="1.75rem" class="docs-support__icon" />
+		<div class="docs-support__copy">
+			<p class="docs-support__title">Need help with {config.name}?</p>
+			<p class="docs-support__lead">
+				Ask in the Logfox Discord, where the team behind {config.name} hangs out. Found a bug? <a href={`${repoUrl}/issues`} rel="noopener noreferrer">Open a GitHub issue</a>.
+			</p>
+		</div>
+		<LinkButton href={LOGFOX_DISCORD_URL} rel="noopener noreferrer" variant="secondary" icon="external">Join the Discord</LinkButton>
+	</aside>
 	<aside class="logfox-promo" aria-label="Logfox">
 		<div class="logfox-promo__copy">
 			<p class="logfox-promo__title">Plug and play monitoring for <span>mission-critical</span> software.</p>

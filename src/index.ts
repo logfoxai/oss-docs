@@ -4,6 +4,7 @@ import type {AstroUserConfig} from 'astro';
 import {rehypeWrapTables} from './markdown/rehypeWrapTables.ts';
 import {remarkDropTitle} from './markdown/remarkDropTitle.ts';
 import {remarkStarlightMdLinks} from './markdown/remarkStarlightMdLinks.ts';
+import {LOGFOX_DISCORD_URL} from './logfox.ts';
 import type {OssDocsOptions} from './options.ts';
 import {packageSrc} from './paths.ts';
 import {ossDocsPlugin} from './plugin.ts';
@@ -93,7 +94,10 @@ export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
                     metaName('twitter:image', ogImage),
                     metaName('twitter:image:alt', ogImageAlt),
                 ],
-                social: [{icon: 'github', label: 'GitHub', href: `https://github.com/${repo}`}],
+                social: [
+                    {icon: 'github', label: 'GitHub', href: `https://github.com/${repo}`},
+                    {icon: 'discord', label: 'Discord', href: LOGFOX_DISCORD_URL},
+                ],
                 sidebar,
                 disable404Route: true,
                 expressiveCode: true,
