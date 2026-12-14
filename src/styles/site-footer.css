@@ -31,15 +31,16 @@
     align-items: flex-start;
     gap: 0.75rem;
     padding: 2rem 0 2rem 2rem;
+    container-type: inline-size;
 }
 
 .logfox-promo__title {
     margin: 0;
     color: var(--ink);
-    font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+    font-size: clamp(1.6rem, 8.5cqi, 2.75rem);
     font-weight: 620;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
     text-wrap: balance;
 
     span {
@@ -50,8 +51,8 @@
 .logfox-promo__lead {
     margin: 0 0 0.5rem;
     color: var(--cs-muted, var(--sl-color-gray-3));
-    font-size: 0.9375rem;
-    line-height: 1.55;
+    font-size: var(--docs-body-size, var(--sl-text-body));
+    line-height: var(--docs-body-leading, var(--sl-line-height));
     text-wrap: pretty;
 }
 

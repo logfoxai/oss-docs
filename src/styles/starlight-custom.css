@@ -105,10 +105,15 @@ html[data-has-sidebar] {
     }
 }
 
+html[data-has-sidebar] {
+    --docs-body-size: 0.975rem;
+    --docs-body-leading: 1.7;
+}
+
 /* Unlayered — Starlight’s layered content styles were winning and collapsing rhythm */
 html[data-has-sidebar] .sl-markdown-content {
-    font-size: 0.975rem;
-    line-height: 1.7;
+    font-size: var(--docs-body-size);
+    line-height: var(--docs-body-leading);
 }
 
 html[data-has-sidebar] .sl-markdown-content .sl-heading-wrapper.level-h2 {
