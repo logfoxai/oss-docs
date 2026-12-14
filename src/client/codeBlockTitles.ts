@@ -31,12 +31,6 @@ export function fileKindFromName(name: string): string | null {
     return null;
 }
 
-/** Fence language → tab label when the block has no `title="…"`. */
-export function defaultTitleFromLang(lang: string): string {
-    const id = lang.trim().toLowerCase();
-    return id || 'code';
-}
-
 /** True when the title looks like a path/filename (not a bare language id). */
 export function isFilePathTitle(title: string): boolean {
     return title.includes('/') || /\.[a-z0-9]+$/i.test(title);
@@ -82,19 +76,8 @@ const COPY_ICON_SVG =
 const CHECK_ICON_SVG =
     '<svg class="cs-copy-glyph" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></svg>';
 
-function idleLabelOf(button: HTMLButtonElement): string {
-    return button.dataset.csCopyIdleLabel || copyButtonContent(false).label;
-}
-
-function escapeAttr(value: string): string {
-    return value
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;');
-}
-
 export function paintCopyButton(button: HTMLButtonElement, isCopied: boolean): void {
-    const {label, state} = copyButtonContent(isCopied, idleLabelOf(button));
+    const {label, state} = copyButtonContent(isCopied);
     button.classList.toggle('cs-copied', isCopied);
     button.dataset.csCopyState = state;
     button.title = isCopied ? 'Copied!' : 'Copy to clipboard';
@@ -122,28 +105,6 @@ export function showCopySuccess(button: HTMLButtonElement): void {
         paintCopyButton(button, false);
         copyResetTimers.delete(button);
     }, COPY_FEEDBACK_MS));
-}
-
-/** Idle chrome used by docs EC and explorer MCP / Try it copy controls. */
-export function copyButtonMarkup(attrs: {
-    copyTarget?: string
-    copyValue?: string
-    id?: string
-    label?: string
-} = {}): string {
-    const {label} = copyButtonContent(false, attrs.label);
-    const extra = [
-        attrs.id === undefined ? '' : ` id="${escapeAttr(attrs.id)}"`,
-        attrs.copyTarget === undefined ? '' : ` data-copy-target="${escapeAttr(attrs.copyTarget)}"`,
-        attrs.copyValue === undefined ? '' : ` data-copy="${escapeAttr(attrs.copyValue)}"`,
-        attrs.label === undefined ? '' : ` data-cs-copy-idle-label="${escapeAttr(attrs.label)}"`,
-    ].join('');
-    return (
-        `<button type="button" class="cs-copy-btn" title="Copy to clipboard" data-cs-copy-state="idle"${extra}>` +
-        `<span class="cs-copy-icon" aria-hidden="true">${COPY_ICON_SVG}</span>` +
-        `<span class="cs-copy-label">${escapeAttr(label)}</span>` +
-        `</button>`
-    );
 }
 
 function createFileIconMark(kind: string): SVGSVGElement {
@@ -231,7 +192,7 @@ export function splashCodeTabIconFromKind(kind: string | null): SplashCodeTabIco
     return SPLASH_TAB_ICON[kind] ?? 'code';
 }
 
-/** Filename (+ optional kind chip) for splash code tabs — mirrors `buildTitleNodes`. */
+/** Filename and kind for splash code tabs; mirrors `buildTitleNodes`. */
 export function codeTabLabelFromTitle(title: string): {kind: string | null; file: string} {
     const kind = kindFromTitle(title);
     const slash = title.lastIndexOf('/');
@@ -307,7 +268,6 @@ function enhanceTitle(frame: HTMLElement): void {
         title.dataset.csEnhanced === '1'
         && title.querySelector('.cs-code-name')
         && title.querySelector('.cs-code-file-icon')
-        && !title.querySelector('.cs-code-kind')
     ) {
         return;
     }

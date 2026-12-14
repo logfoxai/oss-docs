@@ -89,9 +89,9 @@ html[data-theme='light'],
     --docs-search-max-width: 22rem;
     /* Track header brand edge; wide screens bump both via --docs-header-pad-x. */
     --docs-sidebar-pad-x: var(--docs-header-pad-x);
-    /* Inline pad inside Home / group / route rows (docs + explorer). */
+    /* Inline pad inside sidebar link and group rows. */
     --docs-sidebar-link-pad-inline: 0.7rem;
-    /* Nested route/page rows under a category (docs + explorer). */
+    /* Nested page rows under a category. */
     --docs-sidebar-subitem-line-height: 1.65;
     /* Sidebar link/category hover — pure black in light. */
     --docs-sidebar-hover: #000;
@@ -286,7 +286,7 @@ html[data-theme='light'],
     }
 }
 
-/* Docs code chrome + explorer copy controls — icon + Copy / green Copied! */
+/* Code block copy control — icon + Copy / green Copied! */
 .cs-copy-btn {
     display: inline-flex;
     align-items: center;

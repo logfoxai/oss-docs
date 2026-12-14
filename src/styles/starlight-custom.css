@@ -3,6 +3,13 @@
  * Home page styles: splash.css. Shared tokens: docs-shared.css.
  */
 
+/*
+ * This file is bundled ahead of Starlight's layer list, so naming the layer here ranks
+ * Starlight/Expressive Code component styles below its reset and core layers. The theme is
+ * tuned for that order (hero button margins, code frame box-sizing).
+ */
+@layer starlight.components;
+
 /* ─── Global tokens (unlayered so they beat Starlight props) ──────────────── */
 
 :root,
@@ -30,9 +37,7 @@
     --cs-font-heading: var(--font-heading);
 
     --cs-inline-code-bg: hsl(228, 12%, 16%);
-    --cs-inline-code-border: transparent;
     --cs-inline-code-fg: hsl(228, 10%, 78%);
-
 
     --cs-table-head-bg: hsl(228, 14%, 14%);
     --cs-table-row-alt: hsl(228, 14%, 11.5%);
@@ -42,31 +47,14 @@
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
     --sl-color-accent-low: color-mix(in srgb, var(--docs-primary-bg) 16%, var(--docs-bg));
-    --sl-color-accent: var(--docs-primary-bg);
-    --sl-color-accent-high: var(--docs-primary-bg);
-    --sl-color-text-accent: var(--docs-primary-bg);
-    --sl-color-bg-accent: var(--docs-primary-bg);
-    --sl-color-text-invert: hsl(0, 0%, 100%);
-    --sl-color-bg-inline-code: var(--cs-inline-code-bg);
-
-    --sl-color-bg: var(--docs-bg);
-    --sl-color-bg-nav: var(--docs-nav);
-    --sl-color-bg-sidebar: var(--docs-sidebar);
-    --sl-color-hairline: var(--docs-border);
-    --sl-color-hairline-light: var(--docs-border);
-    --sl-color-hairline-shade: var(--docs-border);
 
     --cs-inline-code-bg: hsl(228, 16%, 92%);
-    --cs-inline-code-border: transparent;
     --cs-inline-code-fg: hsl(228, 16%, 34%);
-
 
     --cs-table-head-bg: hsl(228, 22%, 96%);
     --cs-table-row-alt: hsl(228, 24%, 98.5%);
     --cs-table-code-bg: hsl(228, 17%, 91%);
 }
-
-/* LinkButton pill + gradient CTAs — docs-brand-buttons.css */
 
 /* ─── Guide pages: readable type + real breathing room ────────────────────── */
 
@@ -74,25 +62,23 @@ html[data-has-sidebar] {
     /* Keep Starlight pad/width math intact — oversized content pad-x collapses article gutters */
     --sl-sidebar-pad-x: var(--docs-sidebar-pad-x);
     --sl-content-width: 52rem;
-    /* Match explorer `--content-pad-x` (1.25 → 1.75 at 90rem). */
+    /* Widens to 1.75rem at 90rem. */
     --sl-content-pad-x: 1.25rem;
     --sl-content-gap-y: 1.75rem;
 
-    /*
-     * Page title — slightly above explorer route titles; still far below
-     * Starlight’s 50em 5xl billboard.
-     */
+    /* A compact page title, not Starlight’s 5xl billboard. */
     --sl-text-h1: 1.4rem;
     --sl-text-h2: 1.25rem;
     --sl-text-h3: 1.1rem;
     --sl-text-h4: 1rem;
     --sl-line-height-headings: 1.25;
+
+    --docs-body-size: 0.975rem;
+    --docs-body-leading: 1.7;
 }
 
 @media (min-width: 50em) {
     html[data-has-sidebar] {
-        /* Keep compact title — do not inherit Starlight’s 5xl billboard. */
-        --sl-text-h1: 1.4rem;
         --sl-text-h2: 1.35rem;
         --sl-text-h3: 1.15rem;
     }
@@ -103,11 +89,6 @@ html[data-has-sidebar] {
         --sl-content-pad-x: 1.75rem;
         --sl-text-h1: 1.625rem;
     }
-}
-
-html[data-has-sidebar] {
-    --docs-body-size: 0.975rem;
-    --docs-body-leading: 1.7;
 }
 
 /* Unlayered — Starlight’s layered content styles were winning and collapsing rhythm */
@@ -128,15 +109,9 @@ html[data-has-sidebar] .sl-markdown-content .sl-heading-wrapper.level-h3 {
     margin-bottom: 0.65rem;
 }
 
-/* Headings — same Plex Sans stack as body/UI (weight contrast only) */
 html[data-has-sidebar] .content-panel:first-of-type h1,
 html[data-has-sidebar] .sl-markdown-content .sl-heading-wrapper :is(h1, h2, h3, h4),
-.splash-hero__headline,
-.splash-how__title,
-.splash-features__title,
-.splash-demo__title,
-.splash-sdk__title,
-.splash-agents__title {
+.splash-hero__headline {
     font-family: var(--cs-font-heading);
 }
 
@@ -156,18 +131,9 @@ html[data-has-sidebar] .sl-markdown-content .sl-heading-wrapper :is(h1, h2, h3, 
     font-family: var(--sl-font-mono);
 }
 
-html[data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper.level-h1:first-child {
-    display: none;
-}
-
-html[data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper:first-child {
-    margin-top: 0;
-}
-
-/* Body pad is the gap under the title hairline — do not rely on first-child margins
-   (.md pages keep a hidden H1 so the lead <p> is not :first-child; MDX often is). */
+/* Body pad is the gap under the title hairline, so the first block adds no margin of its own. */
 html[data-has-sidebar] .sl-markdown-content > :first-child,
-html[data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper.level-h1:first-child + * {
+html[data-has-sidebar] .sl-markdown-content > .sl-heading-wrapper:first-child {
     margin-top: 0;
 }
 
@@ -259,12 +225,6 @@ html[data-has-sidebar] .sl-markdown-content .cs-table-scroll > table:not(:where(
     border: 0;
     border-radius: 0;
     background: transparent;
-}
-
-/* Dense HTML tables with <colgroup> — fixed columns + room to scroll */
-html[data-has-sidebar] .sl-markdown-content .cs-table-scroll > table:has(colgroup):not(:where(.not-content *)) {
-    min-width: 40rem;
-    table-layout: fixed;
 }
 
 /* Header/footer fills on cells so they follow the rounded frame */
@@ -380,7 +340,6 @@ html[data-has-sidebar] .sl-markdown-content table
 /*
  * Page title band — equal block padding so the H1 is vertically centered
  * (unlayered: beats ContentPanel `padding: 1.5rem` + PageTitle margin).
- * Metrics match explorer `.overview-title-panel` / `.route-page__title`.
  */
 html[data-has-sidebar] .content-panel:first-of-type {
     padding-block: 1rem;
@@ -406,7 +365,7 @@ html[data-has-sidebar] .main-pane .content-panel + .content-panel {
 }
 
 /*
- * Header chrome — same L/R pad + breakpoints as explorer (`--docs-header-pad-x`).
+ * Header chrome pads with `--docs-header-pad-x`.
  * Re-assert inside Starlight’s 50em media so layered `--sl-nav-pad-x: 1.5rem` can’t win.
  */
 :root,
@@ -429,7 +388,6 @@ html[data-theme='dark'] {
 }
 
 header.header {
-    /* Match explorer `.top-header { padding: 0 var(--header-pad-x) }`. */
     padding-inline: var(--docs-header-pad-x);
     /* Never border-box a 1px line here — that shrinks the bar and shifts the lockup. */
     border-bottom: none;
@@ -587,7 +545,6 @@ html[data-has-toc] {
     header.header site-search > button:is(:hover, :focus-visible) {
         --search-scale: 1.025;
         --search-fill: var(--docs-search-trigger-hover);
-        border: 0;
         color: var(--sl-color-white);
     }
 
@@ -609,16 +566,6 @@ html[data-has-toc] {
         border-radius: 0.25rem;
         color: var(--sl-color-gray-2);
     }
-}
-
-html[data-theme='light'] header.header site-search > button {
-    border: 0;
-    box-shadow: none;
-}
-
-html[data-theme='light'] header.header site-search > button:hover {
-    border: 0;
-    box-shadow: none;
 }
 
 html[data-theme='light'] header.header site-search > button > kbd,
@@ -646,9 +593,6 @@ html[data-theme='light'] header.header site-search > button .cs-search-kbd {
     }
 
     header.header site-search > button:hover {
-        border: 0;
-        background: transparent;
-        color: var(--sl-color-white);
         opacity: 0.82;
     }
 
@@ -664,17 +608,10 @@ html[data-theme='light'] header.header site-search > button .cs-search-kbd {
         flex-shrink: 0;
     }
 
-    html[data-theme='light'] header.header site-search > button {
-        background: transparent;
-        border: 0;
-        box-shadow: none;
-    }
-
     header.header site-search > button::before {
         display: none;
     }
 }
-
 
 /* Header right icons — GitHub, theme toggle */
 header.header .social-icons::after {
@@ -698,10 +635,6 @@ header.header .social-icons a[href*='github']:hover {
     color: var(--sl-color-gray-3);
 }
 
-header.header .social-icons a[href*='discord']:hover {
-    color: #5865f2;
-}
-
 /* Mobile drawer — same social targets as header. */
 .cs-mobile-menu-tools .social-icons a {
     transition: color 120ms ease;
@@ -709,10 +642,6 @@ header.header .social-icons a[href*='discord']:hover {
 
 .cs-mobile-menu-tools .social-icons a[href*='github']:hover {
     color: var(--sl-color-gray-3);
-}
-
-.cs-mobile-menu-tools .social-icons a[href*='discord']:hover {
-    color: #5865f2;
 }
 
 header.header .social-icons a svg,
@@ -732,38 +661,6 @@ header.header .social-icons a:hover svg,
     transform: scale(1.14);
 }
 
-header.header .social-icons a[href*='discord']:hover svg,
-.cs-mobile-menu-tools .social-icons a[href*='discord']:hover svg {
-    animation: cs-discord-shudder 480ms ease-in-out;
-}
-
-@keyframes cs-discord-shudder {
-    0%,
-    100% {
-        transform: scale(1.14) rotate(0deg);
-    }
-
-    18% {
-        transform: scale(1.14) rotate(-11deg);
-    }
-
-    36% {
-        transform: scale(1.14) rotate(9deg);
-    }
-
-    54% {
-        transform: scale(1.14) rotate(-7deg);
-    }
-
-    72% {
-        transform: scale(1.14) rotate(5deg);
-    }
-
-    88% {
-        transform: scale(1.14) rotate(-2deg);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     header.header .social-icons a svg,
     .cs-mobile-menu-tools .social-icons a svg {
@@ -773,11 +670,6 @@ header.header .social-icons a[href*='discord']:hover svg,
     header.header .social-icons a:hover svg,
     .cs-mobile-menu-tools .social-icons a:hover svg {
         transform: none;
-    }
-
-    header.header .social-icons a[href*='discord']:hover svg,
-    .cs-mobile-menu-tools .social-icons a[href*='discord']:hover svg {
-        animation: none;
     }
 }
 
@@ -1043,37 +935,6 @@ site-search dialog::backdrop {
     border-radius: 0;
 }
 
-html[data-theme='light'] [data-cs-pagefind-root] {
-    --pagefind-ui-background: var(--cs-search-field-bg);
-}
-
-html[data-theme='light'] [data-cs-pagefind-root] .pagefind-ui__result-inner > .pagefind-ui__result-title,
-html[data-theme='light'] [data-cs-pagefind-root] .pagefind-ui__result-nested {
-    background-color: var(--cs-search-item-bg);
-}
-
-html[data-theme='light'] [data-cs-pagefind-root] .pagefind-ui__button {
-    background: var(--cs-search-item-bg);
-    border: 0;
-    color: var(--cs-ink);
-}
-
-html[data-theme='light'] [data-cs-pagefind-root] .pagefind-ui__button:hover {
-    background: var(--cs-search-hover-bg);
-    border: 0;
-    color: var(--cs-search-hover-fg);
-}
-
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-inner
-    > .pagefind-ui__result-title:is(:hover, [data-cs-search-selected='true']),
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-nested:is(:hover, [data-cs-search-selected='true']) {
-    background-color: var(--cs-search-hover-bg);
-}
-
 [data-cs-pagefind-root] .pagefind-ui__result-inner > .pagefind-ui__result-title {
     display: block;
     width: 100%;
@@ -1166,46 +1027,8 @@ html[data-theme='light']
 
 [data-cs-pagefind-root]
     .pagefind-ui__result-inner
-    > .pagefind-ui__result-title:is(:hover, [data-cs-search-selected='true'])::before {
-    background: var(--cs-search-hover-fg);
-}
-
-[data-cs-pagefind-root]
-    .pagefind-ui__result-nested:is(:hover, [data-cs-search-selected='true'])::before {
-    background: var(--cs-search-hover-fg);
-}
-
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-inner
-    > .pagefind-ui__result-title:is(:hover, [data-cs-search-selected='true'])
-    .pagefind-ui__result-link,
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-nested:is(:hover, [data-cs-search-selected='true'])
-    .pagefind-ui__result-link,
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-nested:is(:hover, [data-cs-search-selected='true'])
-    .pagefind-ui__result-excerpt,
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-nested:is(:hover, [data-cs-search-selected='true'])
-    mark,
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-inner
-    > .pagefind-ui__result-title:is(:hover, [data-cs-search-selected='true'])
-    mark {
-    color: var(--cs-search-hover-fg);
-}
-
-html[data-theme='light']
-    [data-cs-pagefind-root]
-    .pagefind-ui__result-inner
     > .pagefind-ui__result-title:is(:hover, [data-cs-search-selected='true'])::before,
-html[data-theme='light']
-    [data-cs-pagefind-root]
+[data-cs-pagefind-root]
     .pagefind-ui__result-nested:is(:hover, [data-cs-search-selected='true'])::before {
     background: var(--cs-search-hover-fg);
 }
@@ -1314,7 +1137,6 @@ site-search dialog[open] .search-container {
     max-height: min(28rem, calc(100dvh - 16rem));
     overflow: hidden;
     overscroll-behavior: contain;
-    box-sizing: border-box;
     border-top-left-radius: 0.75rem;
     border-top-right-radius: 0;
 }
@@ -1327,7 +1149,6 @@ site-search dialog[open] .search-container {
     overscroll-behavior: contain;
     padding-bottom: 1.25rem;
     scroll-padding-bottom: 1.25rem;
-    box-sizing: border-box;
     border-top-left-radius: 0.75rem;
     border-top-right-radius: 0;
 }
@@ -1344,49 +1165,28 @@ site-search dialog[open] .search-container {
     border-top-right-radius: 0;
 }
 
-[data-cs-pagefind-root] .pagefind-ui__drawer {
+[data-cs-pagefind-root] :is(.pagefind-ui__drawer, .pagefind-ui__results-area) {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--sl-color-gray-4) 75%, transparent) transparent;
 }
 
-[data-cs-pagefind-root]:has(.pagefind-ui__result) .pagefind-ui__drawer .pagefind-ui__results-area {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--sl-color-gray-4) 75%, transparent) transparent;
-}
-
-[data-cs-pagefind-root]:has(.pagefind-ui__result) .pagefind-ui__drawer .pagefind-ui__results-area::-webkit-scrollbar {
+[data-cs-pagefind-root] :is(.pagefind-ui__drawer, .pagefind-ui__results-area)::-webkit-scrollbar {
     width: 0.5rem;
 }
 
-[data-cs-pagefind-root]:has(.pagefind-ui__result) .pagefind-ui__drawer .pagefind-ui__results-area::-webkit-scrollbar-thumb {
+[data-cs-pagefind-root] :is(.pagefind-ui__drawer, .pagefind-ui__results-area)::-webkit-scrollbar-thumb {
     background: color-mix(in srgb, var(--sl-color-gray-4) 70%, transparent);
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: padding-box;
 }
 
-[data-cs-pagefind-root]:has(.pagefind-ui__result) .pagefind-ui__drawer .pagefind-ui__results-area::-webkit-scrollbar-track {
+[data-cs-pagefind-root] :is(.pagefind-ui__drawer, .pagefind-ui__results-area)::-webkit-scrollbar-track {
     margin-block: 0.15rem;
     background: transparent;
 }
 
-[data-cs-pagefind-root] .pagefind-ui__drawer::-webkit-scrollbar {
-    width: 0.5rem;
-}
-
-[data-cs-pagefind-root] .pagefind-ui__drawer::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--sl-color-gray-4) 70%, transparent);
-    border-radius: 999px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-}
-
-[data-cs-pagefind-root] .pagefind-ui__drawer::-webkit-scrollbar-track {
-    margin-block: 0.15rem;
-    background: transparent;
-}
-
-/* Results-only polish (scrollbar lane, top radii). */
+/* Mobile: full-screen dialog; results scroll inside it. */
 @media (max-width: 49.99rem) {
     site-search dialog[open] {
         display: flex;
@@ -1421,20 +1221,6 @@ site-search dialog[open] .search-container {
         max-height: none;
         overflow: hidden;
     }
-
-    site-search dialog[open]:has(.pagefind-ui__result) [data-cs-pagefind-root] .pagefind-ui__drawer .pagefind-ui__results-area {
-        overflow-y: auto;
-    }
-}
-
-site-search dialog[open]:has(.pagefind-ui__result) [data-cs-pagefind-root] .pagefind-ui__drawer .pagefind-ui__results-area {
-    overflow-y: auto;
-}
-
-[data-cs-pagefind-root] .pagefind-ui__button[data-cs-search-selected='true'] {
-    border: 0;
-    background: var(--cs-search-hover-bg);
-    color: var(--cs-search-hover-fg);
 }
 
 /*
@@ -1462,8 +1248,7 @@ site-search dialog[open]:has(.pagefind-ui__result) [data-cs-pagefind-root] .page
         color 0.15s ease;
 }
 
-[data-cs-pagefind-root] .pagefind-ui__button:hover {
-    border: 0;
+[data-cs-pagefind-root] .pagefind-ui__button:is(:hover, [data-cs-search-selected='true']) {
     background: var(--cs-search-hover-bg);
     color: var(--cs-search-hover-fg);
 }
@@ -1560,6 +1345,10 @@ site-search dialog[open]:has(.pagefind-ui__result) [data-cs-pagefind-root] .page
     color: var(--sl-color-text-accent);
     text-decoration: underline;
     text-underline-offset: 0.15em;
+}
+
+.cs-search-empty-help a:hover {
+    color: var(--cs-cyan);
 }
 
 /* In-flight query skeleton — mirrors Pagefind result cards for a seamless swap-in. */
@@ -1698,10 +1487,6 @@ site-search dialog[open]:has(.pagefind-ui__result) [data-cs-pagefind-root] .page
     opacity: 0.72;
 }
 
-.cs-search-pending__bar--w44 {
-    width: 44%;
-}
-
 .cs-search-pending__bar--w48 {
     width: 48%;
 }
@@ -1710,24 +1495,8 @@ site-search dialog[open]:has(.pagefind-ui__result) [data-cs-pagefind-root] .page
     width: 52%;
 }
 
-.cs-search-pending__bar--w56 {
-    width: 56%;
-}
-
-.cs-search-pending__bar--w68 {
-    width: 68%;
-}
-
-.cs-search-pending__bar--w72 {
-    width: 72%;
-}
-
 .cs-search-pending__bar--w78 {
     width: 78%;
-}
-
-.cs-search-pending__bar--w84 {
-    width: 84%;
 }
 
 .cs-search-pending__nested .cs-search-pending__bar--excerpt + .cs-search-pending__bar--excerpt {
@@ -1755,10 +1524,6 @@ html[data-theme='light'] .cs-search-pending__bar {
 html[data-theme='light'] .cs-search-pending__title::before,
 html[data-theme='light'] .cs-search-pending__nested::before {
     opacity: 0.45;
-}
-
-.cs-search-empty-help a:hover {
-    color: var(--cs-cyan);
 }
 
 [data-cs-pagefind-root] mark {
@@ -1833,54 +1598,14 @@ html[data-theme='light'] .cs-search-loading__field {
     background-size: 200% 100%;
 }
 
-html[data-theme='light'] site-search dialog[open] {
-    background: var(--cs-search-modal-bg);
-}
-
 html[data-theme='light'] site-search dialog::backdrop {
     background: hsl(228 20% 20% / 0.35);
 }
 
-html[data-theme='light'] .cs-search-idle__chips button {
-    background: var(--cs-search-item-bg);
-    color: var(--cs-ink);
-}
-
-html[data-theme='light'] .cs-search-idle__chips button:hover,
-html[data-theme='light'] .cs-search-idle__chips button:focus-visible,
-html[data-theme='light'] .cs-search-idle__chips button[data-cs-search-selected='true'] {
-    background: var(--cs-search-hover-bg);
-    color: var(--cs-search-hover-fg);
-}
-
-html[data-theme='light'] [data-cs-pagefind-root]:has(.pagefind-ui__results:not(:has(.pagefind-ui__result))) .pagefind-ui__message {
-    color: var(--cs-ink);
-}
-
-/* Unlayered — beat Starlight’s current-page grey fill. */
-html[data-has-sidebar] #starlight__sidebar a[aria-current='page'] {
-    color: var(--docs-primary-fg);
-    background-color: var(--docs-primary-bg);
-    border-radius: 0.45rem;
-}
-
 @layer starlight.components {
-    /* Sidebar: readable labels + clear active state */
-
     html[data-has-sidebar] #starlight__sidebar a {
         border-radius: 0.45rem;
     }
-
-    html[data-has-sidebar] #starlight__sidebar summary {
-        color: var(--sl-color-gray-1);
-        font-family: var(--sl-font);
-        font-weight: 600;
-    }
-}
-
-/* Unlayered — beat any heading-font leakage into sidebar group labels */
-html[data-has-sidebar] #starlight__sidebar summary {
-    font-family: var(--sl-font);
 }
 
 /*
@@ -1974,11 +1699,6 @@ html[data-has-sidebar] starlight-toc a[aria-current='true'] {
     --button-spacing: 0.5rem !important;
 }
 
-/* Hide empty editor chrome; keep file titles + terminal bars + copy */
-.expressive-code .frame:not(.has-title):not(.is-terminal) > .header {
-    display: none !important;
-}
-
 /*
  * Minimal window chrome (splash-style dots) + active file tab.
  * Kill EC’s editor-tab / terminal-dot defaults — we draw our own.
@@ -2003,7 +1723,6 @@ html[data-has-sidebar] starlight-toc a[aria-current='true'] {
 
 html[data-theme='light'] .expressive-code .frame.has-title,
 html[data-theme='light'] .expressive-code .frame.is-terminal {
-    --cs-code-border: var(--docs-code-border);
     background: var(--cs-code-bg) !important;
 }
 
@@ -2124,49 +1843,6 @@ html[data-theme='light'] .expressive-code .frame.is-terminal .title {
     white-space: nowrap;
 }
 
-/* Compact lang chip — same shape for TS/JS/JSON/…; color via data-kind */
-.expressive-code .frame.has-title .cs-code-kind {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-width: 1.15rem;
-    height: 1rem;
-    padding: 0 0.22rem;
-    border-radius: 0.18rem;
-    font-family: var(--sl-font-mono, ui-monospace, monospace);
-    font-size: 0.56rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1;
-    color: #fff;
-    background: #3178c6; /* TS / TSX default */
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='JS'],
-.expressive-code .frame.has-title .cs-code-kind[data-kind='JSX'] {
-    background: #c4a000;
-    color: #111;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='JSON'] {
-    background: #8a8a2a;
-    color: #f5f5d0;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='MD'] {
-    background: #555b6e;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='CSS'] {
-    background: #2b6cb0;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='HTML'] {
-    background: #e34c26;
-}
-
 /* Code tab / title file icons (Phosphor File* — splash tabs + docs code blocks) */
 .expressive-code .frame.has-title .title .cs-code-file-icon,
 .splash-code-tabs__tab .cs-code-file-icon {
@@ -2228,22 +1904,6 @@ html[data-theme='light'] .expressive-code .frame.is-terminal .title {
 .expressive-code .frame.has-title .title .cs-code-file-icon[data-kind='YML'],
 .splash-code-tabs__tab .cs-code-file-icon[data-kind='YML'] {
     color: #6b7280;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='PY'] {
-    background: #3776ab;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='GO'] {
-    background: #007d9c;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='RS'] {
-    background: #b7410e;
-}
-
-.expressive-code .frame.has-title .cs-code-kind[data-kind='YML'] {
-    background: #6b7280;
 }
 
 .expressive-code .cs-code-path {
@@ -2528,7 +2188,7 @@ html[data-has-sidebar] .pagination-links {
     padding-top: 2rem;
     border-top: 1px solid var(--cs-line);
     gap: 0.85rem;
-    /* Match explorer — Starlight’s 18rem auto-fit stacks in the article column. */
+    /* Starlight’s 18rem auto-fit stacks in the article column. */
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -2552,7 +2212,6 @@ html[data-has-sidebar] .pagination-links a {
 
 html[data-has-sidebar] .pagination-links a:hover {
     background: var(--cs-pagination-hover-bg);
-    color: var(--cs-muted);
 }
 
 html[data-theme='light'][data-has-sidebar] .pagination-links a {
@@ -2613,10 +2272,7 @@ html[data-has-sidebar] .pagination-links a[rel='prev']:hover svg {
     }
 }
 
-/*
- * Match explorer `.sidebar-nav`: pull content in by link pad so “Home” text
- * aligns with brand/search; caret flush on the right of group rows.
- */
+/* Pull content in by link pad so link text aligns with the brand; caret flush right on group rows. */
 html[data-has-sidebar] .sidebar-content {
     padding: 0.65rem calc(var(--sl-sidebar-pad-x) - var(--docs-sidebar-link-pad-inline)) 2.5rem;
 }
@@ -2632,7 +2288,7 @@ html[data-has-sidebar] #starlight__sidebar a {
     color: var(--cs-muted);
 }
 
-/* Nested pages under a category — roomier line box (matches explorer). */
+/* Nested pages under a category — roomier line box. */
 html[data-has-sidebar] #starlight__sidebar ul ul a {
     line-height: var(--docs-sidebar-subitem-line-height);
 }
@@ -2656,6 +2312,7 @@ html[data-has-sidebar] #starlight__sidebar a[aria-current='page']:hover,
 html[data-has-sidebar] #starlight__sidebar a[aria-current='page']:focus-visible {
     color: var(--docs-primary-fg);
     background-color: var(--docs-primary-bg);
+    border-radius: 0.45rem;
 }
 
 html[data-has-sidebar] #starlight__sidebar summary {
@@ -2663,6 +2320,8 @@ html[data-has-sidebar] #starlight__sidebar summary {
     /* Left pad for label; caret flush to the row’s right edge. */
     padding-inline: var(--docs-sidebar-link-pad-inline) 0;
     color: var(--cs-ink);
+    font-family: var(--sl-font);
+    font-weight: 600;
 }
 
 html[data-has-sidebar] #starlight__sidebar summary .large {
@@ -2683,36 +2342,7 @@ html[data-has-sidebar] #starlight__sidebar ul ul li {
     border-inline-start: none;
 }
 
-/* Demo UI screenshot — inverted by docs/splash theme for contrast. */
-.demo-screenshot {
-    margin: 1.25rem 0;
-}
-
-.demo-screenshot__link {
-    display: block;
-}
-
-.demo-screenshot__img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 0.5rem;
-    border: 1px solid var(--docs-border);
-}
-
-.demo-screenshot__img--for-dark {
-    display: none;
-}
-
-html[data-theme='dark'] .demo-screenshot__img--for-light {
-    display: none;
-}
-
-html[data-theme='dark'] .demo-screenshot__img--for-dark {
-    display: block;
-}
-
-/* Splash homepage — tabbed demo source (SplashCodeTabs.astro) */
+/* Splash homepage — tabbed demo source (CodeTabs.astro) */
 .splash-code-tabs {
     --cs-code-border: var(--docs-code-border);
     position: relative;

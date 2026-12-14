@@ -116,7 +116,6 @@ const {hasSidebar} = Astro.locals.starlightRoute;
 			width: 100%;
 			height: var(--sl-nav-height);
 			/* Hairline is painted under the bar (starlight-custom) so this box stays --sl-nav-height. */
-			/* Same L/R as explorer header (`--docs-header-pad-x` / 90rem bump). */
 			padding: var(--sl-nav-pad-y) var(--docs-header-pad-x);
 			background-color: var(--sl-color-bg-nav);
 		}
@@ -136,8 +135,6 @@ const {hasSidebar} = Astro.locals.starlightRoute;
 		.sidebar-content {
 			height: 100%;
 			min-height: max-content;
-			/* Match starlight-custom / explorer: inset by link pad for text alignment. */
-			padding: 0.65rem calc(var(--sl-sidebar-pad-x) - var(--docs-sidebar-link-pad-inline)) 2.5rem;
 			flex-direction: column;
 			gap: 1rem;
 		}

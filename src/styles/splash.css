@@ -202,10 +202,6 @@ html:not([data-has-sidebar]):has(.splash-page) {
     transform: translateX(0.2rem);
 }
 
-.splash-page .splash-hero .splash-hero__actions .sl-link-button.sl-link-button--back:hover svg {
-    transform: translateX(-0.2rem);
-}
-
 .splash-page .splash-hero .splash-hero__meta {
     display: flex;
     flex-wrap: wrap;
