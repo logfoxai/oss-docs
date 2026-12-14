@@ -561,7 +561,7 @@ html[data-has-toc] {
     header.header site-search > button > kbd,
     header.header site-search > button .cs-search-kbd {
         margin-inline-start: auto;
-        background-color: color-mix(in srgb, var(--sl-color-gray-5) 65%, transparent);
+        background-color: color-mix(in srgb, var(--sl-color-white) 8%, transparent);
         border: 0;
         border-radius: 0.25rem;
         color: var(--sl-color-gray-2);
@@ -570,7 +570,7 @@ html[data-has-toc] {
 
 html[data-theme='light'] header.header site-search > button > kbd,
 html[data-theme='light'] header.header site-search > button .cs-search-kbd {
-    background-color: color-mix(in srgb, var(--docs-text) 8%, var(--docs-surface));
+    background-color: color-mix(in srgb, var(--docs-text) 8%, transparent);
     color: var(--sl-color-gray-3);
 }
 
