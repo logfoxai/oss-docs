@@ -1,4 +1,5 @@
 import path from 'node:path';
+import {slug as githubSlug} from 'github-slugger';
 import type {Root} from 'mdast';
 import {visit} from 'unist-util-visit';
 import type {VFile} from 'vfile';
@@ -19,9 +20,15 @@ export function toStarlightSlug(filePath: string, url: string): string | null {
 
     if (!targetPath.startsWith(docsRoot)) return null;
 
-    const slug = path.relative(docsRoot, targetPath).replace(/\.md$/, '').split(path.sep).join('/');
+    const slug = path
+        .relative(docsRoot, targetPath)
+        .replace(/\.md$/, '')
+        .split(path.sep)
+        .map((segment) => githubSlug(segment))
+        .join('/')
+        .replace(/(^|\/)index$/, '');
 
-    return `/${slug}/${hash}`;
+    return slug ? `/${slug}/${hash}` : `/${hash}`;
 }
 
 /**

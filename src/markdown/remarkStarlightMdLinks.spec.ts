@@ -13,6 +13,13 @@ test('toStarlightSlug turns sibling guide links into slugs', (assert) => {
     assert.equal(toStarlightSlug(path.join(docs, 'guides', 'a.md'), '../b.md'), '/b/');
 });
 
+test('toStarlightSlug matches the slugs Astro gives each page', (assert) => {
+    assert.equal(toStarlightSlug(guide, './API.md'), '/api/');
+    assert.equal(toStarlightSlug(guide, './Release Notes.md#v2'), '/release-notes/#v2');
+    assert.equal(toStarlightSlug(guide, './guides/index.md'), '/guides/');
+    assert.equal(toStarlightSlug(guide, './index.md'), '/');
+});
+
 test('toStarlightSlug leaves other links alone', (assert) => {
     assert.equal(toStarlightSlug(guide, 'https://example.com/readme.md'), null);
     assert.equal(toStarlightSlug(guide, './image.png'), null);
