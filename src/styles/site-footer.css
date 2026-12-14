@@ -68,7 +68,7 @@
     min-width: 40rem;
     height: auto;
     border-top-left-radius: 12px;
-    box-shadow: 0 0 48px color-mix(in srgb, var(--docs-btn-primary) 22%, transparent);
+    box-shadow: 0 0 120px 12px color-mix(in srgb, var(--docs-btn-primary) 38%, transparent);
 }
 
 html[data-theme='light'] .logfox-promo__img--dark,
