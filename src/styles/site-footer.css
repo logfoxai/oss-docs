@@ -75,20 +75,25 @@
     align-self: end;
     display: block;
     margin: 2.5rem 0 0;
-    overflow: hidden;
     line-height: 0;
 }
 
+/* Wider than its column: it runs off the right edge of the panel until the window is wide enough to show it whole. */
 .logfox-promo__img {
-    width: 100%;
-    min-width: 40rem;
+    width: 52rem;
+    max-width: none;
     height: auto;
     border: 1px solid transparent;
     border-block-end: 0;
-    border-top-left-radius: 12px;
+    border-radius: 12px 12px 0 0;
     background:
         linear-gradient(var(--docs-bg), var(--docs-bg)) padding-box,
         var(--docs-edge-shine) border-box;
+}
+
+/* Clip the bleed at the panel so it never scrolls sideways. */
+.content-panel:has(.logfox-promo) {
+    overflow-x: clip;
 }
 
 html[data-theme='light'] .logfox-promo__img--dark,
@@ -108,6 +113,10 @@ html[data-theme='dark'] .logfox-promo__img--light {
 
     .logfox-promo__shot {
         margin: 1.5rem 0 0;
+    }
+
+    .logfox-promo__img {
+        width: 40rem;
     }
 }
 

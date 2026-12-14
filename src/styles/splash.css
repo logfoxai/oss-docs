@@ -89,7 +89,7 @@ html:not([data-has-sidebar]):has(.splash-page) {
 
     .content-panel:first-of-type {
         position: relative;
-        overflow: visible;
+        overflow: clip visible;
         padding-block: 0;
         padding-inline: var(--sl-content-pad-x);
     }
