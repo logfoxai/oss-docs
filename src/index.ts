@@ -6,7 +6,7 @@ import {remarkDropTitle} from './markdown/remarkDropTitle.ts';
 import {remarkStarlightMdLinks} from './markdown/remarkStarlightMdLinks.ts';
 import {LOGFOX_DISCORD_URL} from './logfox.ts';
 import type {OssDocsOptions} from './options.ts';
-import {packageSrc} from './paths.ts';
+import {packageRoot, packageSrc} from './paths.ts';
 import {ossDocsPlugin} from './plugin.ts';
 
 export type {OssDocsOptions} from './options.ts';
@@ -70,6 +70,9 @@ export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
             server: {
                 cors: true,
                 headers: {'Cache-Control': 'no-store'},
+                // `allow` replaces Vite's defaults — keep the consumer root AND this package
+                // (npm-link puts footer/header assets outside the site root).
+                fs: {allow: [process.cwd(), packageRoot]},
                 // Build output and coverage reports must not reload dev mid-session.
                 watch: {ignored: ['**/docs-site/**', '**/coverage/**']},
             },
