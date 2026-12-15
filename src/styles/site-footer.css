@@ -81,14 +81,19 @@
 .logfox-promo__title {
     margin: 0;
     color: var(--ink);
-    font-size: clamp(1.6rem, 8.5cqi, 2.75rem);
+    /* Sized so each title-line fits the promo copy column (avoids a lone “for”). */
+    font-size: clamp(1.45rem, 7.6cqi, 2.55rem);
     font-weight: 620;
     letter-spacing: -0.02em;
     line-height: 1.12;
 
-    span {
-        color: var(--docs-btn-primary);
+    .logfox-promo__title-line {
+        display: block;
         white-space: nowrap;
+    }
+
+    .logfox-promo__title-line > span {
+        color: var(--docs-btn-primary);
     }
 }
 
