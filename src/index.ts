@@ -1,7 +1,6 @@
 import {unified} from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import type {AstroUserConfig} from 'astro';
-import {searchForWorkspaceRoot} from 'vite';
 import {rehypeWrapTables} from './markdown/rehypeWrapTables.ts';
 import {remarkDropTitle} from './markdown/remarkDropTitle.ts';
 import {remarkStarlightMdLinks} from './markdown/remarkStarlightMdLinks.ts';
@@ -73,7 +72,7 @@ export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
                 headers: {'Cache-Control': 'no-store'},
                 // `allow` replaces Vite's defaults — keep the consumer root AND this package
                 // (npm-link puts footer/header assets outside the site root).
-                fs: {allow: [searchForWorkspaceRoot(process.cwd()), packageRoot]},
+                fs: {allow: [process.cwd(), packageRoot]},
                 // Build output and coverage reports must not reload dev mid-session.
                 watch: {ignored: ['**/docs-site/**', '**/coverage/**']},
             },
