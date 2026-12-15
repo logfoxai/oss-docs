@@ -85,7 +85,6 @@
     font-weight: 620;
     letter-spacing: -0.02em;
     line-height: 1.12;
-    text-wrap: balance;
 
     span {
         color: var(--docs-btn-primary);
