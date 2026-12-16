@@ -8,7 +8,7 @@ html:not([data-has-sidebar]):has(.splash-page) {
     --splash-section-pad-y: clamp(4rem, 8vw, 5.5rem);
     --splash-section-inner-gap: clamp(2rem, 4vw, 2.75rem);
     --splash-intro-gap: clamp(1.25rem, 2.5vw, 1.75rem);
-    --splash-accent-icon: hsl(262 52% 62%);
+    --splash-accent-icon: var(--docs-primary-bg);
 
     &[data-theme='dark'] {
         --docs-bg: #07080c;
@@ -60,7 +60,6 @@ html:not([data-has-sidebar]):has(.splash-page) {
         --sl-color-text: var(--sl-color-gray-2);
         --cs-ink: #10131a;
         --cs-muted: #5a6170;
-        --splash-accent-icon: hsl(262 48% 48%);
         color-scheme: light;
 
         &,

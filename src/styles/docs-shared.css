@@ -70,7 +70,7 @@ html[data-theme='light'],
     --docs-text-tertiary: hsl(228, 8%, 52%);
 
     /* Primary fill — sidebar selected, links, TOC, CTAs, splash accent, footer hover. */
-    --docs-primary-bg: hsl(262, 46%, 44%);
+    --docs-primary-bg: #6d24db;
     --docs-primary-fg: #f8fafc;
     --docs-primary-hover-bg: var(--docs-primary-bg);
     --docs-primary-hover-fg: var(--docs-primary-fg);
@@ -124,7 +124,7 @@ html[data-theme='light'],
         0 36px 88px hsl(228 30% 30% / 0.22);
 
     /* Primary button fill and label, as on logfox.ai. */
-    --docs-btn-primary: #6d24db;
+    --docs-btn-primary: var(--docs-primary-bg);
     --docs-btn-on-primary: #ffffff;
 
     /* Theme toggle track, as on logfox.ai. */
@@ -158,8 +158,8 @@ html[data-theme='dark'],
     --docs-text-tertiary: hsl(228, 10%, 52%);
     --docs-sidebar-hover: var(--docs-text);
 
-    /* Rich iris — same 262° axis as light, higher chroma, mid tone for dark UI. */
-    --docs-primary-bg: hsl(262, 52%, 62%);
+    /* logfox.ai accent, dark. */
+    --docs-primary-bg: #a06cef;
     --docs-primary-fg: hsl(262, 28%, 8%);
     --docs-primary-hover-bg: var(--docs-primary-bg);
     --docs-primary-hover-fg: var(--docs-primary-fg);
@@ -205,7 +205,7 @@ html[data-theme='dark'],
         0 22px 52px hsl(228 40% 2% / 0.48),
         0 44px 112px hsl(228 40% 2% / 0.62);
 
-    --docs-btn-primary: #a06cef;
+    --docs-btn-primary: var(--docs-primary-bg);
     --docs-btn-on-primary: #10131a;
 
     --control-bg: #2a2d39;
