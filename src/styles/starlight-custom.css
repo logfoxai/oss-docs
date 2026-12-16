@@ -2425,12 +2425,21 @@ html[data-theme='light'] .splash-code-tabs__bar {
     background: var(--docs-code-border);
 }
 
+/* One scrolling row; the padding keeps the active tab's overlap into the panel unclipped. */
 .splash-code-tabs__tablist {
     display: flex;
     flex: 1 1 auto;
-    flex-wrap: wrap;
     gap: 0.2rem;
+    margin-bottom: calc(-0.35rem - 1px);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
     min-width: 0;
+    overflow-x: auto;
+    padding-bottom: calc(0.35rem + 1px);
+    scrollbar-width: none;
+}
+
+.splash-code-tabs__tablist::-webkit-scrollbar {
+    display: none;
 }
 
 .splash-code-tabs__copy-host {
@@ -2450,13 +2459,14 @@ html[data-theme='light'] .splash-code-tabs__bar {
     color: var(--cs-muted);
     cursor: pointer;
     display: inline-flex;
+    flex: none;
     font-family: var(--sl-font-mono, ui-monospace, monospace);
     font-size: 0.74rem;
     font-weight: 500;
     gap: 0.35rem;
     letter-spacing: 0.01em;
     line-height: 1.25;
-    max-width: min(100%, 12rem);
+    max-width: 12rem;
     padding: 0.28rem 0.6rem;
     white-space: nowrap;
 }
