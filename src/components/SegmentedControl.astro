@@ -4,6 +4,7 @@
  * `.is-end` slides the thumb to the end segment.
  */
 import type {HTMLAttributes} from 'astro/types';
+import '../styles/segmented-control.css';
 
 type Props = Omit<HTMLAttributes<'button'>, 'type'>;
 
@@ -15,88 +16,3 @@ const {class: className, ...buttonProps} = Astro.props;
     <span class="segmented-control__segment" aria-hidden="true"><slot name="end" /></span>
     <span class="segmented-control__thumb" aria-hidden="true"></span>
 </button>
-
-<style is:global>
-    .segmented-control {
-        --seg-h: 1.25rem;
-        --seg-pad: 0.19rem;
-        --seg-r: 999px;
-        background: var(--control-bg);
-        border: 0;
-        border-radius: var(--seg-r);
-        color: inherit;
-        cursor: pointer;
-        display: inline-grid;
-        flex-shrink: 0;
-        gap: var(--seg-pad);
-        grid-auto-columns: 1fr;
-        grid-auto-flow: column;
-        line-height: 1;
-        margin: 0;
-        padding: var(--seg-pad);
-        position: relative;
-        transition: background 0.15s ease;
-        transition-delay: 1ms; /* crbug.com/575916161 */
-    }
-
-    .segmented-control:hover {
-        background: var(--control-bg-hover);
-    }
-
-    .segmented-control:focus-visible {
-        outline: 2px solid color-mix(in srgb, var(--ink) 30%, transparent);
-        outline-offset: 2px;
-    }
-
-    .segmented-control__thumb {
-        background: #ffffff;
-        border-radius: calc(var(--seg-r) - var(--seg-pad));
-        box-shadow: 0 1px 2px rgb(0 0 0 / 18%);
-        inset-block: var(--seg-pad);
-        left: var(--seg-pad);
-        pointer-events: none;
-        position: absolute;
-        transition: transform 0.18s ease;
-        transition-delay: 1ms; /* crbug.com/575916161 */
-        width: calc((100% - 3 * var(--seg-pad)) / 2);
-    }
-
-    .segmented-control.is-end .segmented-control__thumb {
-        transform: translateX(calc(100% + var(--seg-pad)));
-    }
-
-    .segmented-control__segment {
-        color: color-mix(in srgb, var(--ink) 65%, transparent);
-        display: grid;
-        min-height: var(--seg-h);
-        min-width: var(--seg-h);
-        place-items: center;
-        position: relative;
-        transition: color 0.15s ease;
-        transition-delay: 1ms; /* crbug.com/575916161 */
-        z-index: 1;
-    }
-
-    .segmented-control:hover .segmented-control__segment {
-        color: var(--ink);
-    }
-
-    .segmented-control:not(.is-end) .segmented-control__segment:first-child,
-    .segmented-control.is-end .segmented-control__segment:nth-child(2) {
-        color: var(--fox-ink);
-    }
-
-    .segmented-control__segment > svg {
-        fill: currentColor;
-        height: calc(var(--seg-h) * 0.68);
-        width: calc(var(--seg-h) * 0.68);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .segmented-control,
-        .segmented-control__segment,
-        .segmented-control__thumb {
-            transition: none;
-        }
-    }
-</style>
