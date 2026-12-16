@@ -258,16 +258,27 @@ html:not([data-has-sidebar]):has(.splash-page) {
     margin-top: 3.5rem;
 }
 
+/* Spacing comes from position, not element type, so any child gets a gap. */
+.splash-page .splash-home :is(.splash__code, .splash__prose) > * {
+    margin: 0;
+}
+
+.splash-page .splash-home :is(.splash__code, .splash__prose) > * + * {
+    margin-top: 1.5rem;
+}
+
+.splash-page .splash-home :is(.splash__code, .splash__prose) > h2 + * {
+    margin-top: 1rem;
+}
+
 .splash-page .splash-home .splash__code h2,
 .splash-page .splash-home .splash__prose h2 {
-    margin: 0 0 1rem;
     font-family: var(--cs-font-heading);
     color: var(--cs-ink);
 }
 
 .splash-page .splash-home .splash__code > p,
 .splash-page .splash-home .splash__prose > :is(p, ul) {
-    margin: 0 0 1.5rem;
     color: var(--cs-muted);
     line-height: 1.65;
 }
@@ -276,17 +287,13 @@ html:not([data-has-sidebar]):has(.splash-page) {
     padding-inline-start: 1.25rem;
 }
 
-.splash-page .splash-home .splash__prose > :is(p, ul):last-child {
-    margin-bottom: 0;
-}
-
-.splash-page .splash-home .splash__prose a {
+.splash-page .splash-home :is(.splash__code, .splash__prose) a {
     color: var(--docs-primary-bg);
     text-decoration: underline;
     text-underline-offset: 0.18em;
 }
 
-.splash-page .splash-home .splash__prose a:hover {
+.splash-page .splash-home :is(.splash__code, .splash__prose) a:hover {
     color: color-mix(in srgb, var(--docs-primary-bg) 82%, var(--cs-ink));
 }
 
