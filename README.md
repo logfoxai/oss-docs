@@ -78,7 +78,7 @@ Custom copy buttons can reuse the code-block feedback from `@logfox/oss-docs/cop
 
 ### Apps outside Astro
 
-A project's own UI, such as a dashboard, can take the Logfox palette and fonts from any Vite build. Theme follows `html[data-theme]`.
+A project's own UI, such as a dashboard, can take the Logfox palette and fonts from any Vite build. The import also sets the docs type scale on `html` and styles `.logfox-tail`, so the app sizes and brands like the docs. Theme follows `html[data-theme]`.
 
 ```ts
 import '@logfox/oss-docs/tokens.css';
