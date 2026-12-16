@@ -33,7 +33,10 @@
       "default": "./dist/expressive-code.js"
     },
     "./components/*": "./src/components/*",
-    "./copy": "./src/client/copy.ts"
+    "./copy": "./src/client/copy.ts",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./theme-select": "./src/client/themeSelectElement.ts",
+    "./assets/*": "./src/assets/*"
   },
   "bin": {
     "oss-docs": "dist/cli.js"
