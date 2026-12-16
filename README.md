@@ -76,6 +76,15 @@ import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
 
 Custom copy buttons can reuse the code-block feedback from `@logfox/oss-docs/copy`.
 
+### Apps outside Astro
+
+A project's own UI, such as a dashboard, can take the Logfox palette and fonts from any Vite build. Theme follows `html[data-theme]`.
+
+```ts
+import '@logfox/oss-docs/tokens.css';
+import logfoxTail from '@logfox/oss-docs/assets/logfox-tail-dark.png';
+```
+
 ### Dev server
 
 ```json
