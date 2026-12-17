@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 import {spawnSync} from 'node:child_process';
-import {deployDocs, type Command} from './deploy/deployDocs.ts';
+import {fileURLToPath} from 'node:url';
 import {assertAstroDevFree} from './dev/assertAstroDevFree.ts';
 import {cleanAstroCache} from './dev/cleanAstroCache.ts';
 
 const USAGE = `Usage:
   oss-docs dev [astro dev flags]
   oss-docs deploy    (needs S3_BUCKET and DISTRIBUTION_ID)`;
+
+const DEPLOY_SCRIPT = fileURLToPath(new URL('../scripts/deploy.sh', import.meta.url));
 
 /** One docs dev server at a time, started on fresh compiler caches. */
 async function dev(args: string[]): Promise<number> {
@@ -16,19 +18,13 @@ async function dev(args: string[]): Promise<number> {
     return spawnSync('astro', ['dev', ...args], {stdio: 'inherit'}).status ?? 1;
 }
 
-function runOrThrow([cmd, args]: Command): void {
-    const status = spawnSync(cmd, args, {stdio: 'inherit'}).status;
-
-    if (status !== 0) throw new Error(`${cmd} ${args.join(' ')} failed`);
+function deploy(): number {
+    return spawnSync('bash', [DEPLOY_SCRIPT], {stdio: 'inherit'}).status ?? 1;
 }
 
 async function main(command: string | undefined, args: string[]): Promise<number> {
     if (command === 'dev') return dev(args);
-    if (command === 'deploy') {
-        deployDocs(process.env, runOrThrow);
-
-        return 0;
-    }
+    if (command === 'deploy') return deploy();
     console.error(USAGE);
 
     return 1;
