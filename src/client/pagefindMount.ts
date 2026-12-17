@@ -11,8 +11,11 @@ export type PagefindMountHost = {
  * both used `#starlight__search`, so both UIs mounted into the first dialog.
  */
 export function bindPagefindMount(host: PagefindMountHost, id: string): string | null {
-	const mount = host.querySelector('[data-cs-pagefind-root]');
-	if (!mount) return null;
-	mount.id = id;
-	return `#${id}`;
+
+    const mount = host.querySelector('[data-cs-pagefind-root]');
+
+    if (!mount) return null;
+    mount.id = id;
+    return `#${id}`;
+
 }

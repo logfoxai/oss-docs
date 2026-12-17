@@ -14,13 +14,17 @@ import {wrapPagefindSearch} from './wrapPagefindSearch.ts';
 let warmPromise: Promise<void> | null = null;
 
 async function warmIndex(): Promise<void> {
-	warmPromise ??= engine.preload(null, {}).then(() => undefined);
-	await warmPromise;
+
+    warmPromise ??= engine.preload(null, {}).then(() => undefined);
+    await warmPromise;
+
 }
 
 export async function options(opts: Parameters<typeof engine.options>[0]): Promise<void> {
-	await engine.options(opts);
-	await warmIndex();
+
+    await engine.options(opts);
+    await warmIndex();
+
 }
 export const init = engine.init;
 export const destroy = engine.destroy;

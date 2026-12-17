@@ -2,13 +2,17 @@ import {test} from 'kizu';
 import {bindSearchClearRefocus} from './searchClearRefocus.ts';
 
 function stubRoot(input: StubInput, clear: StubClear): Element {
-	return {
-		querySelector(selector: string): Element | null {
-			if (selector === '.pagefind-ui__search-input') return input as unknown as Element;
-			if (selector === '.pagefind-ui__search-clear') return clear as unknown as Element;
-			return null;
-		},
-	} as unknown as Element;
+
+    return {
+        querySelector(selector: string): Element | null {
+
+            if (selector === '.pagefind-ui__search-input') return input as unknown as Element;
+            if (selector === '.pagefind-ui__search-clear') return clear as unknown as Element;
+            return null;
+
+        },
+    } as unknown as Element;
+
 }
 
 type StubInput = {
@@ -18,54 +22,75 @@ type StubInput = {
 
 type StubClear = {
 	dataset: Record<string, string>;
-	listeners: Array<() => void>;
+	listeners: (() => void)[];
 	addEventListener(_type: string, listener: () => void): void;
 	click(): void;
 };
 
 function stubInput(): StubInput {
-	return {
-		focusCalls: 0,
-		focus(): void {
-			this.focusCalls += 1;
-		},
-	};
+
+    return {
+        focusCalls: 0,
+        focus(): void {
+
+            this.focusCalls += 1;
+
+        },
+    };
+
 }
 
 function stubClear(): StubClear {
-	const clear: StubClear = {
-		dataset: {},
-		listeners: [],
-		addEventListener(_type, listener) {
-			this.listeners.push(listener);
-		},
-		click() {
-			for (const listener of this.listeners) listener();
-		},
-	};
-	return clear;
+
+    const clear: StubClear = {
+        dataset: {},
+        listeners: [],
+        addEventListener(_type, listener) {
+
+            this.listeners.push(listener);
+
+        },
+        click() {
+
+            for (const listener of this.listeners) listener();
+
+        },
+    };
+
+    return clear;
+
 }
 
 test('bindSearchClearRefocus is idempotent on the clear button', (assert) => {
-	const input = stubInput();
-	const clear = stubClear();
-	const root = stubRoot(input, clear);
 
-	bindSearchClearRefocus(root);
-	bindSearchClearRefocus(root);
+    const input = stubInput();
+    const clear = stubClear();
+    const root = stubRoot(input, clear);
 
-	assert.equal(clear.listeners.length, 1);
+    bindSearchClearRefocus(root);
+    bindSearchClearRefocus(root);
 
-	clear.click();
+    assert.equal(clear.listeners.length, 1);
 
-	return new Promise<void>((resolve, reject) => {
-		queueMicrotask(() => {
-			try {
-				assert.equal(input.focusCalls >= 1, true);
-				resolve();
-			} catch (err) {
-				reject(err);
-			}
-		});
-	});
+    clear.click();
+
+    return new Promise<void>((resolve, reject) => {
+
+        queueMicrotask(() => {
+
+            try {
+
+                assert.equal(input.focusCalls >= 1, true);
+                resolve();
+
+            } catch (err) {
+
+                reject(err);
+
+            }
+
+        });
+
+    });
+
 });

@@ -36,5 +36,7 @@ export function toRuntimeConfig(
     {name, repo, search, sidebar}: OssDocsOptions,
     version?: string,
 ): OssDocsRuntimeConfig {
+
     return {name, repo, search, docsHref: firstSidebarHref(sidebar), version};
+
 }

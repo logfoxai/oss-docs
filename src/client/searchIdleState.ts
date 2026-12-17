@@ -10,15 +10,18 @@
 import {DOCS_SEARCH_MIN_QUERY_LENGTH} from './docsSearchQuery.ts';
 
 export function isSearchIdle(
-	searchReady: boolean,
-	drawerHidden: boolean,
-	query: string,
+    searchReady: boolean,
+    drawerHidden: boolean,
+    query: string,
 ): boolean {
-	if (!searchReady) return false;
 
-	const trimmed = query.trim();
-	if (trimmed.length === 0) return drawerHidden;
-	if (trimmed.length < DOCS_SEARCH_MIN_QUERY_LENGTH) return true;
+    if (!searchReady) return false;
 
-	return false;
+    const trimmed = query.trim();
+
+    if (trimmed.length === 0) return drawerHidden;
+    if (trimmed.length < DOCS_SEARCH_MIN_QUERY_LENGTH) return true;
+
+    return false;
+
 }

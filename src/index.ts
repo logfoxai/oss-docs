@@ -42,6 +42,7 @@ const metaName = (name: string, content: string): {tag: 'meta'; attrs: Record<st
  * `src/content/docs/`, the home page in `src/pages/index.astro`, brand assets in `assets/`, and the build in `docs-site/`.
  */
 export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
+
     const {name, site, repo, description, ogImageAlt, sidebar} = options;
     const isDev = process.env.NODE_ENV !== 'production';
     const ogImage = `${site}/og.png`;
@@ -112,4 +113,5 @@ export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
             }),
         ],
     };
+
 }

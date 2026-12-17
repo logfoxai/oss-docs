@@ -10,10 +10,13 @@ const ENGINE_SPECIFIER = '../pagefind/pagefind.js';
  * real engine at runtime (`../pagefind/pagefind.js`), so it must be written after the index.
  */
 export async function writePagefindShim(outDir: string): Promise<void> {
+
     const engine = path.join(outDir, 'pagefind', 'pagefind.js');
 
     await fs.access(engine).catch(() => {
+
         throw new Error(`oss-docs: no Pagefind index at ${engine}`);
+
     });
 
     await esbuild.build({
@@ -25,4 +28,5 @@ export async function writePagefindShim(outDir: string): Promise<void> {
         external: [ENGINE_SPECIFIER],
         logLevel: 'silent',
     });
+
 }
