@@ -96,6 +96,14 @@ import logfoxTail from '@logfox/oss-docs/assets/logfox-tail-dark.png';
 
 Wraps `astro dev`: refuses to start when another dev server is on ports 4321–4330, and clears Astro's content cache first. Search works in dev once the site has been built.
 
+### Deploy
+
+```bash
+S3_BUCKET=… DISTRIBUTION_ID=… npx oss-docs deploy
+```
+
+Runs `npm run astro:build`, then publishes `docs-site/` to S3 and invalidates CloudFront. New hashed `_astro/` assets go up first and are never deleted, so pages still cached at the edge keep their CSS. Needs AWS credentials and the `aws` CLI.
+
 ## Development
 
 ```bash
