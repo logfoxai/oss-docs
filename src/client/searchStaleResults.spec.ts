@@ -9,13 +9,22 @@ import {
 
 test('shouldShowStaleResults only while holding a snapshot and live results are gone', (assert) => {
 
-    assert.equal(shouldShowStaleResults(true, false, true, true, false, false), true);
-    assert.equal(shouldShowStaleResults(true, false, false, true, false, false), false);
-    assert.equal(shouldShowStaleResults(true, true, true, true, false, false), false);
-    assert.equal(shouldShowStaleResults(false, false, true, true, false, false), false);
-    assert.equal(shouldShowStaleResults(true, false, true, false, false, false), false);
-    assert.equal(shouldShowStaleResults(true, false, true, true, true, false), false);
-    assert.equal(shouldShowStaleResults(true, false, true, true, false, true), false);
+    const showing = {
+        hasStaleSnapshot: true,
+        hasLiveResults: false,
+        holding: true,
+        queryReady: true,
+        idle: false,
+        zeroResults: false,
+    };
+
+    assert.equal(shouldShowStaleResults(showing), true);
+    assert.equal(shouldShowStaleResults({...showing, holding: false}), false);
+    assert.equal(shouldShowStaleResults({...showing, hasLiveResults: true}), false);
+    assert.equal(shouldShowStaleResults({...showing, hasStaleSnapshot: false}), false);
+    assert.equal(shouldShowStaleResults({...showing, queryReady: false}), false);
+    assert.equal(shouldShowStaleResults({...showing, idle: true}), false);
+    assert.equal(shouldShowStaleResults({...showing, zeroResults: true}), false);
 
 });
 

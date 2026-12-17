@@ -78,36 +78,12 @@ test('applySelection sets data-cs-search-selected on one item', (assert) => {
 
 test('handleSearchKey moves selection with arrows and activates on Enter', (assert) => {
 
-    assert.equal(handleSearchKey('ArrowDown', -1, 3), {
-        preventDefault: true,
-        selectedIndex: 0,
-        activate: false,
-    });
-    assert.equal(handleSearchKey('ArrowUp', -1, 3), {
-        preventDefault: true,
-        selectedIndex: 2,
-        activate: false,
-    });
-    assert.equal(handleSearchKey('ArrowDown', 0, 3), {
-        preventDefault: true,
-        selectedIndex: 1,
-        activate: false,
-    });
-    assert.equal(handleSearchKey('Enter', 1, 3), {
-        preventDefault: true,
-        selectedIndex: 1,
-        activate: true,
-    });
-    assert.equal(handleSearchKey('Enter', -1, 3), {
-        preventDefault: false,
-        selectedIndex: -1,
-        activate: false,
-    });
-    assert.equal(handleSearchKey('a', 1, 3), {
-        preventDefault: false,
-        selectedIndex: 1,
-        activate: false,
-    });
+    assert.equal(handleSearchKey('ArrowDown', -1, 3), {preventDefault: true, selectedIndex: 0, activate: false});
+    assert.equal(handleSearchKey('ArrowUp', -1, 3), {preventDefault: true, selectedIndex: 2, activate: false});
+    assert.equal(handleSearchKey('ArrowDown', 0, 3), {preventDefault: true, selectedIndex: 1, activate: false});
+    assert.equal(handleSearchKey('Enter', 1, 3), {preventDefault: true, selectedIndex: 1, activate: true});
+    assert.equal(handleSearchKey('Enter', -1, 3), {preventDefault: false, selectedIndex: -1, activate: false});
+    assert.equal(handleSearchKey('a', 1, 3), {preventDefault: false, selectedIndex: 1, activate: false});
 
 });
 
@@ -123,14 +99,21 @@ test('shouldHandleSearchListKeyboard only when the search input is focused', (as
 
 });
 
-test('awaiting stays blocked until fingerprint changes or search cycle completes', (assert) => {
+/** Selection on the first of results `a`, then the visitor types. */
+function awaitingAfterTyping(): ReturnType<typeof markAwaitingFreshResults> {
 
-    const afterType = markAwaitingFreshResults({
+    return markAwaitingFreshResults({
         selectedIndex: 0,
         lastFingerprint: 'results:a',
         awaitingFreshResults: false,
         sawSearchingWhileAwaiting: false,
     });
+
+}
+
+test('awaiting stays blocked until fingerprint changes or search cycle completes', (assert) => {
+
+    const afterType = awaitingAfterTyping();
 
     assert.equal(afterType.selectedIndex, -1);
     assert.equal(afterType.awaitingFreshResults, true);
@@ -140,12 +123,7 @@ test('awaiting stays blocked until fingerprint changes or search cycle completes
     assert.equal(stillStale.selectedIndex, -1);
     assert.equal(stillStale.awaitingFreshResults, false, 'live hits settle even without a searching phase');
 
-    const awaitingNoHits = markAwaitingFreshResults({
-        selectedIndex: 0,
-        lastFingerprint: 'results:a',
-        awaitingFreshResults: false,
-        sawSearchingWhileAwaiting: false,
-    });
+    const awaitingNoHits = awaitingAfterTyping();
     const stillLoading = resolveKeyboardSelection(awaitingNoHits, 'results', 'results:a', 0, false);
 
     assert.equal(stillLoading.awaitingFreshResults, true, 'still awaiting when live rows are not ready');

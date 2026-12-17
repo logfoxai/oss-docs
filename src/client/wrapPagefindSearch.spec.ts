@@ -3,7 +3,7 @@ import {wrapPagefindSearch} from './wrapPagefindSearch.ts';
 
 test('wrapPagefindSearch drops inverted short-prefix hits', async (assert) => {
 
-    const rawSearch = async (_term: string): Promise<{
+    const rawSearch = async (): Promise<{
 		results: {data: () => Promise<{excerpt?: string; meta?: {title?: string}}>}[];
 	}> => ({
         results: [

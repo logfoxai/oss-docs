@@ -46,6 +46,31 @@ export function isFilePathTitle(title: string): boolean {
 
 }
 
+const LANG_KIND: Record<string, string> = {
+    typescript: 'TS',
+    ts: 'TS',
+    tsx: 'TSX',
+    javascript: 'JS',
+    js: 'JS',
+    jsx: 'JSX',
+    mjs: 'JS',
+    cjs: 'JS',
+    json: 'JSON',
+    markdown: 'MD',
+    md: 'MD',
+    mdx: 'MD',
+    css: 'CSS',
+    scss: 'CSS',
+    html: 'HTML',
+    python: 'PY',
+    py: 'PY',
+    go: 'GO',
+    rust: 'RS',
+    rs: 'RS',
+    yaml: 'YML',
+    yml: 'YML',
+};
+
 /** Language id / filename → short chip (TS, JS, …). */
 export function kindFromTitle(title: string): string | null {
 
@@ -57,30 +82,6 @@ export function kindFromTitle(title: string): string | null {
 
     }
     const lang = title.trim().toLowerCase();
-    const LANG_KIND: Record<string, string> = {
-        typescript: 'TS',
-        ts: 'TS',
-        tsx: 'TSX',
-        javascript: 'JS',
-        js: 'JS',
-        jsx: 'JSX',
-        mjs: 'JS',
-        cjs: 'JS',
-        json: 'JSON',
-        markdown: 'MD',
-        md: 'MD',
-        mdx: 'MD',
-        css: 'CSS',
-        scss: 'CSS',
-        html: 'HTML',
-        python: 'PY',
-        py: 'PY',
-        go: 'GO',
-        rust: 'RS',
-        rs: 'RS',
-        yaml: 'YML',
-        yml: 'YML',
-    };
 
     return LANG_KIND[lang] ?? null;
 
@@ -261,6 +262,16 @@ export function codeTabLabelFromTitle(title: string): {kind: string | null; file
 
 }
 
+function textSpan(className: string, text: string): HTMLSpanElement {
+
+    const span = document.createElement('span');
+
+    span.className = className;
+    span.textContent = text;
+    return span;
+
+}
+
 function buildTitleNodes(text: string): Node[] {
 
     const kind = kindFromTitle(text);
@@ -278,11 +289,7 @@ function buildTitleNodes(text: string): Node[] {
 
     if (!isFilePathTitle(text)) {
 
-        const label = document.createElement('span');
-
-        label.className = 'cs-code-file';
-        label.textContent = text;
-        name.append(label);
+        name.append(textSpan('cs-code-file', text));
         nodes.push(name);
         return nodes;
 
@@ -293,19 +300,11 @@ function buildTitleNodes(text: string): Node[] {
 
     if (slash !== -1) {
 
-        const dir = document.createElement('span');
-
-        dir.className = 'cs-code-path';
-        dir.textContent = text.slice(0, slash + 1);
-        name.append(dir);
+        name.append(textSpan('cs-code-path', text.slice(0, slash + 1)));
 
     }
 
-    const file = document.createElement('span');
-
-    file.className = 'cs-code-file';
-    file.textContent = basename;
-    name.append(file);
+    name.append(textSpan('cs-code-file', basename));
     nodes.push(name);
 
     return nodes;
@@ -426,26 +425,7 @@ export function mountSplashCodeTabCopy(root: HTMLElement): void {
 
     }
 
-    const hosted = copyHost.querySelector(':scope > .copy');
-
-    if (hosted instanceof HTMLElement) {
-
-        const panelId = hosted.dataset.splashCopyPanel;
-
-        if (panelId) {
-
-            const header = splashPanelHeader(root, panelId);
-
-            if (header && !header.querySelector(':scope > .copy')) {
-
-                header.append(hosted);
-
-            }
-
-        }
-
-    }
-
+    returnHostedCopy(root, copyHost);
     copyHost.replaceChildren();
 
     const activePanel = root.querySelector<HTMLElement>('.splash-code-tabs__panel.is-active');
@@ -456,44 +436,59 @@ export function mountSplashCodeTabCopy(root: HTMLElement): void {
 
     }
 
-    const frame = activePanel.querySelector(
-        '.expressive-code .frame.has-title, .expressive-code .frame.is-terminal',
-    );
+    const copy = activePanelCopy(activePanel);
 
-    if (!(frame instanceof HTMLElement)) {
-
-        return;
-
-    }
-
-    const header = frame.querySelector(':scope > .header');
-
-    if (!(header instanceof HTMLElement)) {
-
-        return;
-
-    }
-
-    let copy = header.querySelector(':scope > .copy');
-
-    if (!(copy instanceof HTMLElement)) {
-
-        const frameCopy = frame.querySelector(':scope > .copy');
-
-        if (frameCopy instanceof HTMLElement) {
-
-            header.append(frameCopy);
-            copy = frameCopy;
-
-        }
-
-    }
-
-    if (copy instanceof HTMLElement) {
+    if (copy) {
 
         copy.dataset.splashCopyPanel = activePanel.dataset.panel ?? '';
         copyHost.append(copy);
 
     }
+
+}
+
+/** Put the copy control parked in the tab bar back into its own panel's header. */
+function returnHostedCopy(root: HTMLElement, copyHost: HTMLElement): void {
+
+    const hosted = copyHost.querySelector(':scope > .copy');
+
+    if (!(hosted instanceof HTMLElement)) return;
+
+    const panelId = hosted.dataset.splashCopyPanel;
+
+    if (!panelId) return;
+
+    const header = splashPanelHeader(root, panelId);
+
+    if (header && !header.querySelector(':scope > .copy')) {
+
+        header.append(hosted);
+
+    }
+
+}
+
+/** The active panel's copy control, moved into its frame header first if EC left it on the frame. */
+function activePanelCopy(activePanel: HTMLElement): HTMLElement | null {
+
+    const frame = activePanel.querySelector(
+        '.expressive-code .frame.has-title, .expressive-code .frame.is-terminal',
+    );
+
+    if (!(frame instanceof HTMLElement)) return null;
+
+    const header = frame.querySelector(':scope > .header');
+
+    if (!(header instanceof HTMLElement)) return null;
+
+    const copy = header.querySelector(':scope > .copy');
+
+    if (copy instanceof HTMLElement) return copy;
+
+    const frameCopy = frame.querySelector(':scope > .copy');
+
+    if (!(frameCopy instanceof HTMLElement)) return null;
+    header.append(frameCopy);
+    return frameCopy;
 
 }

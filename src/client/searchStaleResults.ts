@@ -13,15 +13,24 @@ export const INITIAL_STALE_RESULTS_STATE: StaleResultsState = {
     sawSearchingWhileHolding: false,
 };
 
+export type StaleResultsView = {
+    hasStaleSnapshot: boolean;
+    hasLiveResults: boolean;
+    holding: boolean;
+    queryReady: boolean;
+    idle: boolean;
+    zeroResults: boolean;
+};
+
 /** Show the last snapshot while a new query is in flight and Pagefind cleared the live list. */
-export function shouldShowStaleResults(
-    hasStaleSnapshot: boolean,
-    hasLiveResults: boolean,
-    holding: boolean,
-    queryReady: boolean,
-    idle: boolean,
-    zeroResults: boolean,
-): boolean {
+export function shouldShowStaleResults({
+    hasStaleSnapshot,
+    hasLiveResults,
+    holding,
+    queryReady,
+    idle,
+    zeroResults,
+}: StaleResultsView): boolean {
 
     if (!hasStaleSnapshot || !holding || hasLiveResults || !queryReady || idle || zeroResults) {
 

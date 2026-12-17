@@ -206,14 +206,14 @@ const githubIssues = `https://github.com/${config.repo}/issues`;
 		const searchingMessage = /searching/i.test(message);
 		const staleHost = root.querySelector('[data-cs-search-stale]');
 		const hasStaleSnapshot = Boolean(staleHost?.childElementCount);
-		const showStale = shouldShowStaleResults(
+		const showStale = shouldShowStaleResults({
 			hasStaleSnapshot,
 			hasLiveResults,
-			staleResultsState.holding,
+			holding: staleResultsState.holding,
 			queryReady,
-			idleNow,
-			zeroNow,
-		);
+			idle: idleNow,
+			zeroResults: zeroNow,
+		});
 		const discardStale = shouldDiscardStaleResults(idleNow, zeroNow, queryReady);
 		const searchingNow =
 			searchReady &&

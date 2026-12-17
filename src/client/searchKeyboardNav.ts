@@ -272,104 +272,13 @@ export function resolveKeyboardSelection(
     isSearching: boolean,
 ): KeyboardNavState {
 
-    if (mode === 'other') {
-
-        return {
-            selectedIndex: -1,
-            lastFingerprint: fingerprint,
-            awaitingFreshResults: false,
-            sawSearchingWhileAwaiting: false,
-            userMovedResults: false,
-        };
-
-    }
-
-    if (mode === 'idle') {
-
-        if (fingerprint !== state.lastFingerprint) {
-
-            return {
-                selectedIndex: -1,
-                lastFingerprint: fingerprint,
-                awaitingFreshResults: false,
-                sawSearchingWhileAwaiting: false,
-                userMovedResults: false,
-            };
-
-        }
-        return {
-            ...state,
-            awaitingFreshResults: false,
-            sawSearchingWhileAwaiting: false,
-            userMovedResults: false,
-            selectedIndex: clampIndex(state.selectedIndex, itemCount),
-        };
-
-    }
-
-    const sawSearching =
-		state.sawSearchingWhileAwaiting || (state.awaitingFreshResults && isSearching);
-
-    const clearResultsNav = {
-        selectedIndex: -1,
-        userMovedResults: false,
-    };
+    if (mode === 'other') return clearedSelection(fingerprint);
+    if (mode === 'idle') return resolveIdleSelection(state, fingerprint, itemCount);
 
     // results (including in-flight querying, which still uses this mode)
-    if (fingerprint !== state.lastFingerprint) {
+    if (fingerprint !== state.lastFingerprint) return resolveChangedResults(state, fingerprint, itemCount);
 
-        if (state.awaitingFreshResults || !state.userMovedResults) {
-
-            return {
-                ...clearResultsNav,
-                lastFingerprint: fingerprint,
-                awaitingFreshResults: false,
-                sawSearchingWhileAwaiting: false,
-            };
-
-        }
-        return {
-            selectedIndex: clampIndex(state.selectedIndex, itemCount),
-            lastFingerprint: fingerprint,
-            awaitingFreshResults: false,
-            sawSearchingWhileAwaiting: false,
-            userMovedResults: true,
-        };
-
-    }
-
-    if (state.awaitingFreshResults) {
-
-        // Fast searches may never show a searching state — accept once live hits are back.
-        if (!isSearching && itemCount > 0) {
-
-            return {
-                ...clearResultsNav,
-                lastFingerprint: fingerprint,
-                awaitingFreshResults: false,
-                sawSearchingWhileAwaiting: false,
-            };
-
-        }
-
-        // Same hits after a visible searching cycle (query tweak, identical results).
-        if (sawSearching && !isSearching) {
-
-            return {
-                ...clearResultsNav,
-                lastFingerprint: fingerprint,
-                awaitingFreshResults: false,
-                sawSearchingWhileAwaiting: false,
-            };
-
-        }
-        return {
-            ...state,
-            ...clearResultsNav,
-            sawSearchingWhileAwaiting: sawSearching,
-        };
-
-    }
+    if (state.awaitingFreshResults) return resolveAwaitingSelection(state, fingerprint, itemCount, isSearching);
 
     if (!state.userMovedResults) {
 
@@ -385,6 +294,72 @@ export function resolveKeyboardSelection(
         ...state,
         selectedIndex: clampIndex(state.selectedIndex, itemCount),
         sawSearchingWhileAwaiting: false,
+    };
+
+}
+
+/** New result fingerprint: keep a selection the user moved to, unless awaiting fresh results. */
+function resolveChangedResults(state: KeyboardNavState, fingerprint: string, itemCount: number): KeyboardNavState {
+
+    if (state.awaitingFreshResults || !state.userMovedResults) return clearedSelection(fingerprint);
+    return {
+        selectedIndex: clampIndex(state.selectedIndex, itemCount),
+        lastFingerprint: fingerprint,
+        awaitingFreshResults: false,
+        sawSearchingWhileAwaiting: false,
+        userMovedResults: true,
+    };
+
+}
+
+/** No selection, settled on `fingerprint`. */
+function clearedSelection(fingerprint: string): KeyboardNavState {
+
+    return {
+        selectedIndex: -1,
+        lastFingerprint: fingerprint,
+        awaitingFreshResults: false,
+        sawSearchingWhileAwaiting: false,
+        userMovedResults: false,
+    };
+
+}
+
+function resolveIdleSelection(state: KeyboardNavState, fingerprint: string, itemCount: number): KeyboardNavState {
+
+    if (fingerprint !== state.lastFingerprint) return clearedSelection(fingerprint);
+    return {
+        ...state,
+        awaitingFreshResults: false,
+        sawSearchingWhileAwaiting: false,
+        userMovedResults: false,
+        selectedIndex: clampIndex(state.selectedIndex, itemCount),
+    };
+
+}
+
+/** Same result fingerprint while awaiting fresh results after a query change. */
+function resolveAwaitingSelection(
+    state: KeyboardNavState,
+    fingerprint: string,
+    itemCount: number,
+    isSearching: boolean,
+): KeyboardNavState {
+
+    const sawSearching =
+		state.sawSearchingWhileAwaiting || (state.awaitingFreshResults && isSearching);
+
+    // Fast searches may never show a searching state — accept once live hits are back.
+    if (!isSearching && itemCount > 0) return clearedSelection(fingerprint);
+
+    // Same hits after a visible searching cycle (query tweak, identical results).
+    if (sawSearching && !isSearching) return clearedSelection(fingerprint);
+
+    return {
+        ...state,
+        selectedIndex: -1,
+        userMovedResults: false,
+        sawSearchingWhileAwaiting: sawSearching,
     };
 
 }
