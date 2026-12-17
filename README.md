@@ -8,7 +8,23 @@ The shared docs site for Logfox open-source projects. One call to `ossDocs()` gi
 npm i -D @logfox/oss-docs astro @astrojs/starlight
 ```
 
-`astro.config.mjs`:
+The whole site lives in `site/`, apart from the project's own code:
+
+```text
+site/
+  astro.config.mjs
+  ec.config.mjs
+  assets/                 public directory
+  src/content.config.ts
+  src/content/docs/*.md
+  src/pages/index.astro
+```
+
+```json
+"astro:build": "astro build --root site"
+```
+
+`site/astro.config.mjs`:
 
 ```js
 import {defineConfig} from 'astro/config';
@@ -30,13 +46,13 @@ export default defineConfig(
 );
 ```
 
-`ec.config.mjs`:
+`site/ec.config.mjs`:
 
 ```js
 export {default} from '@logfox/oss-docs/expressive-code';
 ```
 
-`src/content.config.ts`:
+`site/src/content.config.ts`:
 
 ```ts
 import {defineCollection} from 'astro:content';
@@ -48,13 +64,13 @@ export const collections = {
 };
 ```
 
-Docs live in `src/content/docs/*.md` and read well on GitHub too: the first `# Heading` becomes the page title, and relative `.md` links become site routes.
+Docs live in `site/src/content/docs/*.md` and read well on GitHub too: the first `# Heading` becomes the page title, and relative `.md` links become site routes.
 
-The site builds to `docs-site/` and serves `assets/` as its public directory. `assets/` must contain `<name>-lockup-light.svg`, `<name>-lockup-dark.svg`, `favicon.svg`, and `og.png`.
+The site builds to `site/docs-site/` and serves `site/assets/` as its public directory. `site/assets/` must contain `<name>-lockup-light.svg`, `<name>-lockup-dark.svg`, `favicon.svg`, and `og.png`.
 
 ### Home and other pages
 
-`SplashPage` is the template for every page outside the docs: the home page, the 404, and any other page in `src/pages/`. It gives them the same header, background, and footer.
+`SplashPage` is the template for every page outside the docs: the home page, the 404, and any other page in `site/src/pages/`. It gives them the same header, background, and footer.
 
 ```astro
 ---
@@ -94,7 +110,7 @@ import logfoxTail from '@logfox/oss-docs/assets/logfox-tail-dark.png';
 "dev": "oss-docs dev"
 ```
 
-Wraps `astro dev`: refuses to start when another dev server is on ports 4321–4330, and clears Astro's content cache first. Search works in dev once the site has been built.
+Wraps `astro dev --root site`: refuses to start when another dev server is on ports 4321–4330, and clears Astro's content cache first. Search works in dev once the site has been built.
 
 ### Deploy
 
@@ -102,7 +118,7 @@ Wraps `astro dev`: refuses to start when another dev server is on ports 4321–4
 S3_BUCKET=… DISTRIBUTION_ID=… npx oss-docs deploy
 ```
 
-Runs `npm run astro:build`, then publishes `docs-site/` to S3 and invalidates CloudFront. New hashed `_astro/` assets go up first and are never deleted, so pages still cached at the edge keep their CSS. Needs AWS credentials and the `aws` CLI.
+Runs `npm run astro:build`, then publishes `site/docs-site/` to S3 and invalidates CloudFront. New hashed `_astro/` assets go up first and are never deleted, so pages still cached at the edge keep their CSS. Needs AWS credentials and the `aws` CLI.
 
 ## Development
 
