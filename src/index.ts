@@ -38,8 +38,8 @@ const metaName = (name: string, content: string): {tag: 'meta'; attrs: Record<st
 });
 
 /**
- * The whole Astro config for a Logfox OSS docs site. Guides live in `src/content/docs/`,
- * the home page in `src/pages/index.astro`, brand assets in `assets/`, and the build in `docs-site/`.
+ * The whole Astro config for a Logfox OSS docs site, rooted at the project's `site/` folder. Guides live in
+ * `src/content/docs/`, the home page in `src/pages/index.astro`, brand assets in `assets/`, and the build in `docs-site/`.
  */
 export default function ossDocs(options: OssDocsOptions): AstroUserConfig {
     const {name, site, repo, description, ogImageAlt, sidebar} = options;

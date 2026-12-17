@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the docs site and publish docs-site/ to S3 + CloudFront.
+# Build the docs site and publish site/docs-site/ to S3 + CloudFront.
 #
 # Order matters. Astro emits content-hashed assets under `_astro/`. A naive
 # `aws s3 sync --delete` can remove an old hash while CloudFront is still
@@ -14,10 +14,10 @@ set -euo pipefail
 
 npm run astro:build
 
-aws s3 sync docs-site/_astro/ "s3://${S3_BUCKET}/_astro/" \
+aws s3 sync site/docs-site/_astro/ "s3://${S3_BUCKET}/_astro/" \
   --cache-control "public,max-age=31536000,immutable"
 
-aws s3 sync docs-site/ "s3://${S3_BUCKET}/" \
+aws s3 sync site/docs-site/ "s3://${S3_BUCKET}/" \
   --exclude "_astro/*" \
   --delete \
   --cache-control "public,max-age=60,must-revalidate"
