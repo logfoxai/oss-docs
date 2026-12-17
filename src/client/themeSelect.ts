@@ -6,42 +6,58 @@ export const MOON_PATH =
     'M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z';
 
 function sliderTitle(theme: Theme): string {
+
     return `Theme: ${theme === 'dark' ? 'Dark' : 'Light'}. Click to toggle.`;
+
 }
 
 /** The SegmentedControl button, for hosts that render `<logfox-theme-select>` empty. */
 export function themeSelectMarkup(theme: Theme): string {
+
     const dark = theme === 'dark';
 
     return (
-        `<button type="button" class="segmented-control${dark ? ' is-end' : ''}" aria-label="Toggle color theme"` +
-        ` aria-pressed="${dark}" title="${sliderTitle(theme)}">` +
-        `<span class="segmented-control__segment" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SUN_PATH}"/></svg></span>` +
-        `<span class="segmented-control__segment" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MOON_PATH}"/></svg></span>` +
-        '<span class="segmented-control__thumb" aria-hidden="true"></span>' +
-        '</button>'
+        `<button type="button" class="segmented-control${dark ? ' is-end' : ''}" aria-label="Toggle color theme"`
+        + ` aria-pressed="${dark}" title="${sliderTitle(theme)}">`
+        + `<span class="segmented-control__segment" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${SUN_PATH}"/></svg></span>`
+        + `<span class="segmented-control__segment" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MOON_PATH}"/></svg></span>`
+        + '<span class="segmented-control__thumb" aria-hidden="true"></span>'
+        + '</button>'
     );
+
 }
 
 export function syncSlider(button: HTMLButtonElement, theme: Theme): void {
+
     const dark = theme === 'dark';
+
     button.classList.toggle('is-end', dark);
     button.setAttribute('aria-pressed', String(dark));
     button.title = sliderTitle(theme);
+
 }
 
 export function setTheme(theme: Theme): void {
+
     const commit = (): void => {
+
         document.documentElement.dataset.theme = theme;
         localStorage.setItem(THEME_STORAGE_KEY, theme);
         document.querySelectorAll('logfox-theme-select .segmented-control').forEach((el) => {
+
             if (el instanceof HTMLButtonElement) syncSlider(el, theme);
+
         });
+
     };
+
     // Crossfade paints rather than interpolating every color variable.
     if (typeof document.startViewTransition === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+
         document.startViewTransition(commit);
         return;
+
     }
     commit();
+
 }

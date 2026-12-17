@@ -2,16 +2,20 @@ import {defineEcConfig, type ExpressiveCodePlugin} from '@astrojs/starlight/expr
 
 /** Untitled fences get their language as the title, so every block gets editor or terminal chrome. */
 function titleFromLang(): ExpressiveCodePlugin {
+
     return {
         name: 'oss-docs-title-from-lang',
         hooks: {
             preprocessMetadata({codeBlock}): void {
+
                 if (codeBlock.props.title) return;
 
                 codeBlock.props.title = codeBlock.language.trim().toLowerCase() || 'code';
+
             },
         },
     };
+
 }
 
 export default defineEcConfig({

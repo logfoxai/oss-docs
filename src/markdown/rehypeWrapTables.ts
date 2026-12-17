@@ -8,8 +8,11 @@ const WRAPPER_CLASS = 'cs-table-scroll';
  * scroll horizontally without crushing columns (`display: table` preserved).
  */
 export function rehypeWrapTables(): (tree: Root) => void {
+
     return (tree: Root): void => {
+
         visit(tree, 'element', (node, index, parent) => {
+
             if (node.tagName !== 'table' || !parent || index === undefined) return;
             if (parent.type === 'element' && parent.tagName === 'div' && hasClass(parent.properties.className)) return;
 
@@ -19,12 +22,17 @@ export function rehypeWrapTables(): (tree: Root) => void {
                 properties: {className: [WRAPPER_CLASS]},
                 children: [node],
             };
+
         });
+
     };
+
 }
 
 function hasClass(className: unknown): boolean {
+
     if (Array.isArray(className)) return className.includes(WRAPPER_CLASS);
     if (typeof className === 'string') return className.split(/\s+/).includes(WRAPPER_CLASS);
     return false;
+
 }

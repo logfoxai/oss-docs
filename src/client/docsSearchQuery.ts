@@ -5,5 +5,7 @@ export const DOCS_SEARCH_MIN_QUERY_LENGTH = 3;
 export const DOCS_SEARCH_PAGE_SIZE = 25;
 
 export function isDocsSearchQueryReady(query: string): boolean {
-	return query.trim().length >= DOCS_SEARCH_MIN_QUERY_LENGTH;
+
+    return query.trim().length >= DOCS_SEARCH_MIN_QUERY_LENGTH;
+
 }

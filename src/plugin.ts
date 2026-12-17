@@ -19,6 +19,7 @@ const TRANSLATIONS = {
 };
 
 function virtualConfigPlugin(config: OssDocsRuntimeConfig): Plugin {
+
     const resolvedId = `\0${VIRTUAL_CONFIG}`;
 
     return {
@@ -26,21 +27,27 @@ function virtualConfigPlugin(config: OssDocsRuntimeConfig): Plugin {
         resolveId: (id) => (id === VIRTUAL_CONFIG ? resolvedId : undefined),
         load: (id) => (id === resolvedId ? `export default ${JSON.stringify(config)};` : undefined),
     };
+
 }
 
 /** Search copy, the 404 page, and the filtered Pagefind shim. */
 export function ossDocsPlugin(options: OssDocsOptions): StarlightPlugin {
+
     return {
         name: '@logfox/oss-docs',
         hooks: {
             'i18n:setup'({injectTranslations}): void {
+
                 injectTranslations({en: TRANSLATIONS});
+
             },
             'config:setup'({addIntegration}): void {
+
                 addIntegration({
                     name: '@logfox/oss-docs',
                     hooks: {
                         'astro:config:setup'({command, config, injectRoute, updateConfig}) {
+
                             const version = releaseVersion(fileURLToPath(config.root));
                             const plugins = [virtualConfigPlugin(toRuntimeConfig(options, version))];
 
@@ -48,11 +55,14 @@ export function ossDocsPlugin(options: OssDocsOptions): StarlightPlugin {
 
                             injectRoute({pattern: '404', entrypoint: packageSrc('routes/404.astro')});
                             updateConfig({vite: {plugins}});
+
                         },
                         'astro:build:done': ({dir}) => writePagefindShim(fileURLToPath(dir)),
                     },
                 });
+
             },
         },
     };
+
 }

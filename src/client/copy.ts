@@ -6,9 +6,11 @@ export function copyButtonContent(
     isCopied: boolean,
     idleLabel = 'Copy',
 ): {label: string; state: 'idle' | 'copied'} {
+
     return isCopied
         ? {label: 'Copied!', state: 'copied'}
         : {label: idleLabel, state: 'idle'};
+
 }
 
 export type TryCopyTextDeps = {
@@ -20,8 +22,11 @@ export type TryCopyTextDeps = {
  * Inject `writeText` in tests; browser path uses `navigator.clipboard.writeText`.
  */
 export async function tryCopyText(text: string, deps: TryCopyTextDeps = {}): Promise<boolean> {
+
     if (!text) {
+
         return false;
+
     }
 
     const writeText = deps.writeText
@@ -30,13 +35,20 @@ export async function tryCopyText(text: string, deps: TryCopyTextDeps = {}): Pro
             : undefined);
 
     if (!writeText) {
+
         return false;
+
     }
 
     try {
+
         await writeText(text);
         return true;
+
     } catch {
+
         return false;
+
     }
+
 }

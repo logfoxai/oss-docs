@@ -8,11 +8,15 @@ import {docsRootOf} from './docsPath.ts';
  * body — otherwise every page says its name twice.
  */
 export function remarkDropTitle(): (tree: Root, file: VFile) => void {
+
     return (tree: Root, file: VFile): void => {
+
         if (!docsRootOf(file.path)) return;
 
         const first = tree.children[0];
 
         if (first?.type === 'heading' && first.depth === 1) tree.children.shift();
+
     };
+
 }

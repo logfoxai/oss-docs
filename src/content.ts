@@ -4,6 +4,7 @@ import type {Loader, ParseDataOptions} from 'astro/loaders';
 
 /** First-line `# Title` of a frontmatter-less Markdown file. */
 async function headingTitle(filePath: string | undefined): Promise<string | undefined> {
+
     if (!filePath?.endsWith('.md')) return undefined;
 
     const contents = await readFile(filePath, 'utf-8');
@@ -11,6 +12,7 @@ async function headingTitle(filePath: string | undefined): Promise<string | unde
     if (contents.startsWith('---')) return undefined;
 
     return contents.match(/^# (.+)\r?\n/)?.[1];
+
 }
 
 /**
@@ -19,22 +21,28 @@ async function headingTitle(filePath: string | undefined): Promise<string | unde
  * title from the first heading before schema validation.
  */
 export function githubFriendlyDocsLoader(): Loader {
+
     const inner = docsLoader();
 
     return {
         name: 'github-friendly-docs-loader',
         load: async (context): Promise<void> => {
+
             const parseData = context.parseData.bind(context);
 
             context.parseData = async <TData extends Record<string, unknown>>(
                 props: ParseDataOptions<TData>,
             ): Promise<TData> => {
+
                 const title = props.data.title ? undefined : await headingTitle(props.filePath);
 
                 return title ? parseData({...props, data: {...props.data, title}}) : parseData(props);
+
             };
 
             return inner.load(context);
+
         },
     };
+
 }
